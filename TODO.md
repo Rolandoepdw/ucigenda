@@ -19,9 +19,9 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
   - [x] **Servicio de Base de Datos:**
     - [x] Implementar `DatabaseService` con el esquema completo.
     - [x] Escribir pruebas de integración para el `DatabaseService`.
-  - [ ] **Inyección de Dependencias:**
-    - [ ] Configurar `get_it` para los servicios base.
-    - [ ] Escribir pruebas para la configuración de DI.
+  - [x] **Inyección de Dependencias:**
+    - [x] Configurar `get_it` para los servicios base.
+    - [x] Escribir pruebas para la configuración de DI.
   - [ ] **Utilidades:**
     - [ ] Crear `UuidGenerator` para abstraer la generación de IDs.
     - [ ] Crear `DateTimeUtils` para operaciones comunes con fechas.
