@@ -12,9 +12,10 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
     - [X] Inicializar el repositorio de Git.
     - [X] Crear y configurar el archivo `.gitignore`.
     - [X] Añadir la documentación inicial del proyecto.
-    - [ ] Crear la estructura de carpetas de `core` y `test`.
-  - [ ] **Dependencias:**
-    - [ ] Añadir `rrule`, `sqflite`, `path`, `get_it`, `mockito`, `test` al `pubspec.yaml`.
+    - [x] Crear la estructura de carpetas de `core` y `test`.
+    - [x] Configurar los linters para el proyecto.
+  - [x] **Dependencias:**
+    - [x] Añadir `rrule`, `sqflite`, `path`, `get_it`, `mockito`, `test` al `pubspec.yaml`.
   - [ ] **Servicio de Base de Datos:**
     - [ ] Implementar `DatabaseService` con el esquema completo.
     - [ ] Escribir pruebas de integración para el `DatabaseService`.
