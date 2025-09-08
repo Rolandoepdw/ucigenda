@@ -22,9 +22,9 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
   - [x] **Inyección de Dependencias:**
     - [x] Configurar `get_it` para los servicios base.
     - [x] Escribir pruebas para la configuración de DI.
-  - [ ] **Utilidades:**
-    - [ ] Crear `UuidGenerator` para abstraer la generación de IDs.
-    - [ ] Crear `DateTimeUtils` para operaciones comunes con fechas.
+  - [x] **Utilidades:**
+    - [x] Crear `UuidGenerator` para abstraer la generación de IDs.
+    - [x] Crear `DateTimeUtils` para operaciones comunes con fechas.
 
 ---
 
