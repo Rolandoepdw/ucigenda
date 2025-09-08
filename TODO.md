@@ -37,12 +37,12 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
     - [x] Escribir pruebas de integración para el Repositorio.
     - [x] Implementar los Casos de Uso.
     - [x] Escribir pruebas unitarias para los Casos de Uso.
-  - [ ] **Lógica de `RecurrenceExceptions`:**
-    - [ ] Implementar la Entidad `RecurrenceException`.
-    - [ ] Implementar el Repositorio (interfaz y clase) y la Fuente de Datos.
-    - [ ] Escribir pruebas de integración para el Repositorio.
-    - [ ] Implementar los Casos de Uso.
-    - [ ] Escribir pruebas unitarias para los Casos de Uso.
+  - [x] **Lógica de `RecurrenceExceptions`:**
+    - [x] Implementar la Entidad `RecurrenceException`.
+    - [x] Implementar el Repositorio (interfaz y clase) y la Fuente de Datos.
+    - [x] Escribir pruebas de integración para el Repositorio.
+    - [x] Implementar los Casos de Uso.
+    - [x] Escribir pruebas unitarias para los Casos de Uso.
   - [ ] **`TaskGenerationService`:**
     - [ ] Implementar el servicio de dominio.
     - [ ] Escribir pruebas unitarias exhaustivas para el servicio.
