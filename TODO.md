@@ -31,12 +31,12 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
 ### FASE 1: DESARROLLO DEL NÚCLEO FUNCIONAL
 
 - [ ] **Objetivo: Implementar la lógica "headless" completa para el flujo principal de planificación.**
-  - [ ] **Lógica de `TaskTemplate`:**
-    - [ ] Implementar la Entidad `TaskTemplate`.
-    - [ ] Implementar el Repositorio (interfaz y clase) y la Fuente de Datos.
-    - [ ] Escribir pruebas de integración para el Repositorio.
-    - [ ] Implementar los Casos de Uso.
-    - [ ] Escribir pruebas unitarias para los Casos de Uso.
+  - [x] **Lógica de `TaskTemplate`:**
+    - [x] Implementar la Entidad `TaskTemplate`.
+    - [x] Implementar el Repositorio (interfaz y clase) y la Fuente de Datos.
+    - [x] Escribir pruebas de integración para el Repositorio.
+    - [x] Implementar los Casos de Uso.
+    - [x] Escribir pruebas unitarias para los Casos de Uso.
   - [ ] **Lógica de `RecurrenceExceptions`:**
     - [ ] Implementar la Entidad `RecurrenceException`.
     - [ ] Implementar el Repositorio (interfaz y clase) y la Fuente de Datos.

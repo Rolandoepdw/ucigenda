@@ -1,0 +1,131 @@
+import 'package:equatable/equatable.dart';
+
+class TaskTemplate extends Equatable {
+  final String id;
+  final String? projectId;
+  final String noteGroupId;
+  final String title;
+  final String? description;
+  final String? rrule;
+  final DateTime date;
+  final String? startTime;
+  final String? endTime;
+  final String? location;
+  final int? color;
+  final bool isScheduled;
+  final bool isActive;
+
+  const TaskTemplate({
+    required this.id,
+    required this.noteGroupId,
+    required this.title,
+    required this.date,
+    required this.isScheduled,
+    required this.isActive,
+    this.projectId,
+    this.description,
+    this.rrule,
+    this.startTime,
+    this.endTime,
+    this.location,
+    this.color,
+  });
+
+  @override
+  List<Object?> get props => [
+    id,
+    projectId,
+    noteGroupId,
+    title,
+    description,
+    rrule,
+    date,
+    startTime,
+    endTime,
+    location,
+    color,
+    isScheduled,
+    isActive,
+  ];
+
+  TaskTemplate copyWith({
+    String? id,
+    String? projectId,
+    String? noteGroupId,
+    String? title,
+    String? description,
+    String? rrule,
+    DateTime? date,
+    String? startTime,
+    String? endTime,
+    String? location,
+    int? color,
+    bool? isScheduled,
+    bool? isActive,
+  }) {
+    return TaskTemplate(
+      id: id ?? this.id,
+      projectId: projectId ?? this.projectId,
+      noteGroupId: noteGroupId ?? this.noteGroupId,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      rrule: rrule ?? this.rrule,
+      date: date ?? this.date,
+      startTime: startTime ?? this.startTime,
+      endTime: endTime ?? this.endTime,
+      location: location ?? this.location,
+      color: color ?? this.color,
+      isScheduled: isScheduled ?? this.isScheduled,
+      isActive: isActive ?? this.isActive,
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'project_id': projectId,
+      'note_group_id': noteGroupId,
+      'title': title,
+      'description': description,
+      'rrule': rrule,
+      'date': date.toIso8601String(),
+      'startTime': startTime,
+      'endTime': endTime,
+      'location': location,
+      'color': color,
+      'isScheduled': isScheduled ? 1 : 0,
+      'is_active': isActive ? 1 : 0,
+    };
+  }
+
+  factory TaskTemplate.fromMap(Map<String, dynamic> map) {
+    return TaskTemplate(
+      id: map['id'] as String,
+      projectId: map['project_id'] as String?,
+      noteGroupId: map['note_group_id'] as String,
+      title: map['title'] as String,
+      description: map['description'] as String?,
+      rrule: map['rrule'] as String?,
+      date: DateTime.parse(map['date'] as String),
+      startTime: map['startTime'] as String?,
+      endTime: map['endTime'] as String?,
+      location: map['location'] as String?,
+      color: map['color'] as int?,
+      isScheduled: (map['isScheduled'] as int) == 1,
+      isActive: (map['is_active'] as int) == 1,
+    );
+  }
+
+  @override
+  String toString() {
+    return 'TaskTemplate: $title';
+  }
+
+  @override
+  // ignore: hash_and_equals
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is TaskTemplate &&
+          runtimeType == other.runtimeType &&
+          id == other.id;
+}
