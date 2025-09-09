@@ -21,9 +21,9 @@ Este documento es la única fuente de verdad (Single Source of Truth) para todas
 La lógica de la aplicación se fundamenta en dos conceptos clave:  
   
 1.  **Plantilla vs. Instancia:** Se distingue claramente entre una `TaskTemplate` (el molde que define una tarea y su recurrencia) y una `Task` (la instancia concreta y accionable en el calendario).  
-2.  **Tareas Planificadas vs. Tareas Personales:** No existen dos tipos de tareas. Una única entidad `Task` representa ambas. Su contexto se define por la presencia o ausencia de un `workplan_id`:  
-    *   Si `workplan_id` no es nulo, la tarea es "Planificada" y pertenece a un `WorkPlan`, contribuyendo a sus estadísticas.  
-    *   Si `workplan_id` es nulo, la tarea es "Personal" y no se rastrea en ningún plan.  
+2.  **Tareas Planificadas vs. Tareas Personales:** No existen dos tipos de tareas. Una única entidad `Task` representa ambas. Su contexto se define por la presencia o ausencia de un `workPlanId`:  
+    *   Si `workPlanId` no es nulo, la tarea es "Planificada" y pertenece a un `WorkPlan`, contribuyendo a sus estadísticas.  
+    *   Si `workPlanId` es nulo, la tarea es "Personal" y no se rastrea en ningún plan.  
   
 ### 1.2. Esquema Detallado de la Base de Datos  
   
@@ -33,27 +33,27 @@ A continuación se detalla la estructura de cada tabla principal.
   
 #### `Projects`  
 Agrupa `TaskTemplates` de forma conceptual.  
-- `id` (TEXT, PK): Identificador único.  
+- `projectId` (TEXT, PK): Identificador único.  
 - `name` (TEXT, NOT NULL, UNIQUE): Nombre del proyecto (3-100 chars).  
 - `color` (INTEGER, NULL): Color asociado al proyecto.  
   
 #### `Tags`  
 Etiquetas para categorizar `TaskTemplates` y `Tasks`.  
-- `id` (TEXT, PK): Identificador único.  
+- `tagId` (TEXT, PK): Identificador único.  
 - `name` (TEXT, NOT NULL, UNIQUE): Nombre de la etiqueta (2-50 chars).  
 - `color` (INTEGER, NOT NULL): Color de una paleta predefinida.  
   
 #### `WorkPlans`  
 Contenedor mensual para las `Tasks` planificadas y sus estadísticas.  
-- `id` (TEXT, PK): Identificador único.  
-- `month_year` (TEXT, NOT NULL, UNIQUE): Mes y año del plan (formato `YYYY-MM`).  
+- `workPlanId` (TEXT, PK): Identificador único.  
+- `monthYear` (TEXT, NOT NULL, UNIQUE): Mes y año del plan (formato `YYYY-MM`).  
 - `status` (TEXT, NOT NULL): `active` o `closed`.  
   
 #### `TaskTemplates`  
 Define el molde para una tarea, sus propiedades por defecto y su recurrencia.  
-- `id` (TEXT, PK): Identificador único.  
-- `project_id` (TEXT, NULL, FK): Proyecto al que pertenece (opcional).  
-- `note_group_id` (TEXT, NOT NULL): ID del grupo de notas compartido.  
+- `taskTemplateId` (TEXT, PK): Identificador único.  
+- `projectId` (TEXT, NULL, FK): Proyecto al que pertenece (opcional).  
+- `noteGroupId` (TEXT, NOT NULL): ID del grupo de notas compartido.  
 - `title` (TEXT, NOT NULL): Título por defecto (max 200 chars).  
 - `description` (TEXT, NULL): Descripción por defecto.  
 - `rrule` (TEXT, NULL): Regla de recurrencia (formato iCalendar).  
@@ -63,15 +63,15 @@ Define el molde para una tarea, sus propiedades por defecto y su recurrencia.
 - `location` (TEXT, NULL): Ubicación por defecto.  
 - `color` (INTEGER, NULL): Color por defecto.  
 - `isScheduled` (BOOLEAN, NOT NULL): `true` (disponible para `WorkPlans`) o `false` (no disponible).  
-- `is_active` (BOOLEAN, NOT NULL): `true` (activa) o `false` (archivada).  
+- `isActive` (BOOLEAN, NOT NULL): `true` (activa) o `false` (archivada).  
   
 #### `Tasks`  
 La instancia de una tarea; el evento real en el calendario.  
-- `id` (TEXT, PK): Identificador único.  
-- `task_template_id` (TEXT, NULL, FK): Plantilla de origen (si la tiene).  
-- `project_id` (TEXT, NULL, FK): Proyecto al que pertenece (opcional).  
-- `workplan_id` (TEXT, NULL, FK): Plan al que pertenece (si lo tiene).  
-- `note_group_id` (TEXT, NOT NULL): ID del grupo de notas (heredado o nuevo).  
+- `taskId` (TEXT, PK): Identificador único.  
+- `taskTemplateId` (TEXT, NULL, FK): Plantilla de origen (si la tiene).  
+- `projectId` (TEXT, NULL, FK): Proyecto al que pertenece (opcional).  
+- `workPlanId` (TEXT, NULL, FK): Plan al que pertenece (si lo tiene).  
+- `noteGroupId` (TEXT, NOT NULL): ID del grupo de notas (heredado o nuevo).  
 - `title` (TEXT, NOT NULL): Título (heredado o propio).  
 - `description` (TEXT, NULL): Descripción (heredada o propia).  
 - `date` (DATETIME, NOT NULL): Fecha exacta del evento.  
@@ -86,18 +86,18 @@ La instancia de una tarea; el evento real en el calendario.
   
 #### `SubtaskTemplates`  
 Define el contenido de una subtarea para una `TaskTemplate`.  
-- `id` (TEXT, PK): Identificador único.  
+- `subtaskTemplateId` (TEXT, PK): Identificador único.  
 - `taskTemplateId` (TEXT, FK): Plantilla de tarea a la que pertenece.  
 - `content` (TEXT, NOT NULL): El texto de la subtarea (max 100 chars).  
 - `position` (INTEGER, NOT NULL): Posición para el ordenamiento.  
   
 #### `Subtasks`  
 Registra el estado de una subtarea para una `Task` específica.  
-- `id` (TEXT, PK): Identificador único.  
+- `subtaskId` (TEXT, PK): Identificador único.  
 - `subTaskTemplateId` (TEXT, FK): Plantilla de subtarea de origen.  
 - `taskId` (TEXT, FK): Tarea a la que pertenece.  
 - `content` (TEXT, NOT NULL): Contenido (heredado o propio).  
-- `is_completed` (BOOLEAN, NOT NULL): Estado de completado.  
+- `isCompleted` (BOOLEAN, NOT NULL): Estado de completado.  
 - `position` (INTEGER, NOT NULL): Posición para el ordenamiento.  
   
 #### `TaskTemplateTags`  
@@ -112,7 +112,7 @@ Tabla de unión para `Tasks` y `Tags`.
   
 #### `Notes`  
 Almacena el contenido de una nota.  
-- `id` (TEXT, PK): Identificador único.  
+- `noteId` (TEXT, PK): Identificador único.  
 - `noteGroupId` (TEXT, NULL): ID del grupo de notas al que pertenece. Si es nulo, es una nota general.  
 - `content` (TEXT, NULL): Contenido de la nota.  
 - `createdAt` (DATETIME, NOT NULL): Fecha de creación.  
@@ -120,7 +120,7 @@ Almacena el contenido de una nota.
   
 #### `Attachments`  
 Almacena la referencia a un archivo adjunto de una nota.  
-- `id` (TEXT, PK): Identificador único.  
+- `attachmentId` (TEXT, PK): Identificador único.  
 - `noteId` (TEXT, FK): Nota a la que pertenece.  
 - `filePath` (TEXT, NOT NULL): Ruta al archivo copiado internamente.  
 - `fileName` (TEXT, NULL): Nombre original del archivo.  
@@ -143,7 +143,7 @@ Un `Project` es un contenedor conceptual para agrupar `TaskTemplates` y `Tasks`.
 - **Actualización (Update):**  
     - Se puede modificar el `name`, sujeto a la misma validación de la creación.  
 - **Eliminación (Delete):**  
-    - Al eliminar un `Project`, las `TaskTemplate` y `Task` asociadas **no se eliminan**. Sus campos `project_id` se establece a `NULL`. Esta operación debe ser confirmada por el usuario.  
+    - Al eliminar un `Project`, las `TaskTemplate` y `Task` asociadas **no se eliminan**. Sus campos `projectId` se establece a `NULL`. Esta operación debe ser confirmada por el usuario.  
   
 ### 2.2. Tags  
 Las `Tags` son etiquetas para categorizar `TaskTemplates` y `Tasks`.  
@@ -166,7 +166,7 @@ Las `Tags` son etiquetas para categorizar `TaskTemplates` y `Tasks`.
     - **Incumplida:** Tarea no completada de cualquier fecha dentro de un plan `closed`.  
   
 ### 2.4. Notes y Attachments  
-- **Sistema de Grupo de Notas:** La lógica de notas se centra en el `note_group_id`. Una `Task` hereda el `note_group_id` de su `TaskTemplate`, creando un "muro de notas compartido". Una `Task` creada sin plantilla recibe un `note_group_id` nuevo y único.  
+- **Sistema de Grupo de Notas:** La lógica de notas se centra en el `noteGroupId`. Una `Task` hereda el `noteGroupId` de su `TaskTemplate`, creando un "muro de notas compartido". Una `Task` creada sin plantilla recibe un `noteGroupId` nuevo y único.  
 - **Manejo de Archivos:** Al añadir un `Attachment`, el archivo original se copia a un directorio privado de la app y se le asigna un nombre de archivo UUID para evitar colisiones. Al eliminar el registro del `Attachment`, el archivo físico correspondiente también debe ser eliminado del disco para liberar espacio.  
   
 ---  
@@ -216,7 +216,7 @@ Cuando un usuario modifica una `SubtaskTemplate` (su contenido o posición), los
   
 ### 3.3. Archivado y Eliminación de Plantillas  
   
-- **Archivado (`is_active=false`):** Esta acción detiene la generación de futuras `Task`. Sin embargo, antes de archivar, el sistema debe preguntarle al usuario qué hacer con las `Task` futuras ya generadas mediante un diálogo:  
+- **Archivado (`isActive=false`):** Esta acción detiene la generación de futuras `Task`. Sin embargo, antes de archivar, el sistema debe preguntarle al usuario qué hacer con las `Task` futuras ya generadas mediante un diálogo:  
     - **Opción 1: "Archivar y Limpiar el Futuro":** Marca la plantilla como inactiva y elimina (hard delete) todas las `Task` futuras que no hayan sido modificadas (`wasModified = false`) ni completadas (`isCompleted = false`).  
     - **Opción 2: "Archivar Solamente":** Simplemente marca la plantilla como inactiva. Todas las `Task` futuras ya generadas se conservan en el calendario, pero no se generarán más.  
 - **Eliminación de Plantillas (Lógica Controlada):** La eliminación de una `TaskTemplate` es una operación crítica con reglas estrictas. El vínculo entre una `Task` y su `TaskTemplate` es permanente.  
@@ -238,7 +238,7 @@ Cuando un usuario modifica una `SubtaskTemplate` (su contenido o posición), los
     - Al "eliminar" una tarea virtual (una que no existe en la base de datos), el sistema no modifica ningún flag. En su lugar, crea un registro en la tabla `RecurrenceExceptions` para indicar que la ocurrencia de esa fecha está cancelada.  
   
 ### 3.5. Ciclo de Vida de Tareas Personales  
-Las tareas con `workplan_id = NULL` siguen las reglas generales, con las siguientes especificaciones:  
+Las tareas con `workPlanId = NULL` siguen las reglas generales, con las siguientes especificaciones:  
 - El flag `wasAdded` no es aplicable y debe ser ignorado por la lógica.  
 - El flag `wasDeleted` funciona como se describe en la sección 3.4, ocultando la tarea de la vista pero manteniendo el registro y su vínculo con la plantilla. No existe una "papelera" visible; la tarea simplemente se considera eliminada lógicamente.  
   

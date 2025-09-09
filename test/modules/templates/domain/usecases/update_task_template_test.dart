@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/mockito.dart';
 import 'package:mockito/annotations.dart';
+import 'package:mockito/mockito.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart';
 import 'package:ucigenda/modules/templates/domain/usecases/update_task_template.dart';
@@ -21,15 +21,16 @@ void main() {
     test('should update a TaskTemplate in the repository', () async {
       // Arrange
       final tTaskTemplate = TaskTemplate(
-        id: '1',
+        taskTemplateId: '1',
         noteGroupId: 'note1',
         title: 'Task 1',
         date: DateTime.now(),
         isScheduled: true,
         isActive: true,
       );
-      when(mockRepository.updateTaskTemplate(any))
-          .thenAnswer((_) async => Future.value(null));
+      when(
+        mockRepository.updateTaskTemplate(any),
+      ).thenAnswer((_) async => Future.value(null));
 
       // Act
       await usecase(tTaskTemplate);

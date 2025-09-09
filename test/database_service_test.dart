@@ -49,9 +49,9 @@ void main() {
 
   group('Projects table CRUD operations', () {
     test('Insert a project', () async {
-      final id = const Uuid().v4();
+      final projectId = const Uuid().v4();
       final result = await databaseRepository.insert('Projects', {
-        'id': id,
+        'projectId': projectId,
         'name': 'Test Project',
         'color': 4282649087,
       });
@@ -60,9 +60,9 @@ void main() {
     });
 
     test('Query projects', () async {
-      final id = const Uuid().v4();
+      final projectId = const Uuid().v4();
       await databaseRepository.insert('Projects', {
-        'id': id,
+        'projectId': projectId,
         'name': 'Test Project 2',
         'color': 4282649087,
       });
@@ -73,9 +73,9 @@ void main() {
     });
 
     test('Update a project', () async {
-      final id = const Uuid().v4();
+      final projectId = const Uuid().v4();
       await databaseRepository.insert('Projects', {
-        'id': id,
+        'projectId': projectId,
         'name': 'Test Project 3',
         'color': 4282649087,
       });
@@ -84,41 +84,41 @@ void main() {
       final result = await databaseRepository.update(
         'Projects',
         {'name': updatedName},
-        where: 'id = ?',
-        whereArgs: [id],
+        where: 'projectId = ?',
+        whereArgs: [projectId],
       );
 
       expect(result, 1);
 
       final updatedProject = await databaseRepository.query(
         'Projects',
-        where: 'id = ?',
-        whereArgs: [id],
+        where: 'projectId = ?',
+        whereArgs: [projectId],
       );
 
       expect(updatedProject.first['name'], updatedName);
     });
 
     test('Delete a project', () async {
-      final id = const Uuid().v4();
+      final projectId = const Uuid().v4();
       await databaseRepository.insert('Projects', {
-        'id': id,
+        'projectId': projectId,
         'name': 'Test Project 4',
         'color': 4282649087,
       });
 
       final result = await databaseRepository.delete(
         'Projects',
-        where: 'id = ?',
-        whereArgs: [id],
+        where: 'projectId = ?',
+        whereArgs: [projectId],
       );
 
       expect(result, 1);
 
       final deletedProject = await databaseRepository.query(
         'Projects',
-        where: 'id = ?',
-        whereArgs: [id],
+        where: 'projectId = ?',
+        whereArgs: [projectId],
       );
 
       expect(deletedProject, isEmpty);

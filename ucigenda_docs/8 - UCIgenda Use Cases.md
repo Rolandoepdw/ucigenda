@@ -69,7 +69,7 @@ Los proyectos son contenedores para agrupar `TaskTemplates`.
     1.  El usuario realiza una acción sobre un proyecto existente para eliminarlo (ej: deslizar, botón de "eliminar").  
     2.  El sistema muestra un diálogo de confirmación, advirtiendo: "Se eliminará el proyecto. Las plantillas asociadas no se borrarán, pero perderán esta agrupación. ¿Desea continuar?".  
     3.  El usuario confirma la eliminación.  
-    4.  El sistema ejecuta una consulta para establecer `project_id = NULL` en todas las `TaskTemplates` que pertenecen a este proyecto.  
+    4.  El sistema ejecuta una consulta para establecer `projectId = NULL` en todas las `TaskTemplates` que pertenecen a este proyecto.  
     5.  El sistema elimina el registro del `Project` de la base de datos.  
     6.  La UI se actualiza, eliminando el proyecto de la lista.  
 -   **Flujos Alternativos y Excepciones:**  
@@ -165,12 +165,12 @@ Los `WorkPlans` son los contenedores mensuales para las tareas planificadas y su
     2.  El usuario invoca la acción para crear un nuevo plan.  
     3.  El sistema solicita al usuario que seleccione un mes y año (formato `YYYY-MM`).  
     4.  El sistema valida que no exista ya un plan para ese mes.  
-    5.  A continuación, el sistema presenta una lista de todas las `TaskTemplate` que son `is_active = true` y `isScheduled = true`. Todas las plantillas aparecen seleccionadas por defecto.  
+    5.  A continuación, el sistema presenta una lista de todas las `TaskTemplate` que son `isActive = true` y `isScheduled = true`. Todas las plantillas aparecen seleccionadas por defecto.  
     6.  El usuario revisa la lista y desmarca las plantillas que NO desea incluir en este plan.  
     7.  El usuario confirma la creación del plan.  
     8.  El sistema crea un nuevo registro `WorkPlan` con `status = 'active'`.  
     9.  **Lógica de Generación:** Para cada plantilla seleccionada, el sistema calcula todas sus ocurrencias (basado en `rrule`) que caen dentro del mes del plan.  
-    10. El sistema guarda en la base de datos una `Task` por cada ocurrencia, asignándole el `workplan_id` correspondiente.  
+    10. El sistema guarda en la base de datos una `Task` por cada ocurrencia, asignándole el `workPlanId` correspondiente.  
     11. La UI navega a la vista detallada del plan recién creado.  
 -   **Flujos Alternativos y Excepciones:**  
     -   **3.1.A. Mes ya planificado:** Si ya existe un plan para el mes seleccionado, el sistema muestra un error y no permite continuar.  
@@ -245,11 +245,11 @@ Este es el módulo central que define los moldes reutilizables para las tareas.
 -   **Flujo Principal:**  
     1.  El usuario navega a la pantalla "Plantillas" e invoca la acción de creación.  
     2.  El sistema muestra un formulario para definir todas las propiedades de la `TaskTemplate`:  
-        -   `title` (obligatorio), `description`, `project_id` (seleccionable), `color`, etc.  
+        -   `title` (obligatorio), `description`, `projectId` (seleccionable), `color`, etc.  
         -   Un interruptor `isScheduled` (valor por defecto: `true`) para determinar si la plantilla está disponible para los `WorkPlans`.  
         -   Una interfaz para construir la regla de recurrencia (`rrule`). Puede ser nula.  
     3.  El usuario completa los datos y confirma.  
-    4.  El sistema valida los datos, crea un `note_group_id` único, y guarda el nuevo registro `TaskTemplate` con `is_active = true`.  
+    4.  El sistema valida los datos, crea un `noteGroupId` único, y guarda el nuevo registro `TaskTemplate` con `isActive = true`.  
     5.  La UI se actualiza para mostrar la nueva plantilla.  
   
 ### 4.2. Gestionar Plantillas de Subtareas (`SubtaskTemplate`)  
@@ -301,10 +301,10 @@ Este es el módulo central que define los moldes reutilizables para las tareas.
 -   **Flujo Principal (Archivar):**  
     1.  El usuario selecciona una plantilla para archivar.  
     2.  El sistema pregunta qué hacer con las tareas futuras ya generadas: "Archivar y Limpiar Futuro" (elimina futuras `Tasks` no modificadas) vs. "Solo Archivar" (las deja como están).  
-    3.  El usuario elige y el sistema ejecuta la acción, estableciendo `is_active = false` en la plantilla.  
+    3.  El usuario elige y el sistema ejecuta la acción, estableciendo `isActive = false` en la plantilla.  
 -   **Flujo Principal (Desarchivar):**  
     1.  El usuario va a la lista de plantillas archivadas y selecciona una para restaurar.  
-    2.  El sistema simplemente establece `is_active = true`. La plantilla vuelve a estar disponible para `WorkPlans` y su generación de tareas personales se reanuda a partir de ese momento.  
+    2.  El sistema simplemente establece `isActive = true`. La plantilla vuelve a estar disponible para `WorkPlans` y su generación de tareas personales se reanuda a partir de ese momento.  
   
 ### 4.6. Eliminar una Plantilla de Tarea (Eliminación Controlada)  
   
@@ -312,7 +312,7 @@ Este es el módulo central que define los moldes reutilizables para las tareas.
 -   **Descripción:** Elimina permanentemente una plantilla, solo si no está vinculada a ningún `WorkPlan`.  
 -   **Flujo Principal:**  
     1.  El usuario selecciona una plantilla para eliminar.  
-    2.  **Validación:** El sistema comprueba si la plantilla está asociada a alguna `Task` que pertenezca a un `WorkPlan` (`workplan_id IS NOT NULL`).  
+    2.  **Validación:** El sistema comprueba si la plantilla está asociada a alguna `Task` que pertenezca a un `WorkPlan` (`workPlanId IS NOT NULL`).  
     3.  **Caso A (Está vinculada):** La eliminación es denegada. El sistema informa al usuario: "No se puede eliminar. La plantilla es parte de uno o más Planes de Trabajo."  
     4.  **Caso B (No está vinculada):**  
         -   El sistema muestra un diálogo de alta severidad: "ADVERTENCIA: Esto eliminará permanentemente la plantilla y TODAS sus tareas personales asociadas (pasadas y futuras). No se puede deshacer. ¿Continuar?".  
@@ -326,8 +326,8 @@ Este es el módulo central que define los moldes reutilizables para las tareas.
 -   **Precondición:** El usuario está en la pantalla de edición de una `TaskTemplate`.  
 -   **Flujo Principal:**  
     1.  El usuario accede a una nueva sección "Excepciones de Recurrencia".  
-    2.  La UI muestra una lista de las fechas que ya han sido añadidas como excepciones (`is_user_generated = 1`).  
-    3.  **Añadir Excepción:** El usuario pulsa "Añadir fecha", selecciona una fecha de un calendario y confirma. El sistema crea un nuevo registro en `RecurrenceExceptions` con `is_user_generated = 1`.  
+    2.  La UI muestra una lista de las fechas que ya han sido añadidas como excepciones (`isUserGenerated = 1`).  
+    3.  **Añadir Excepción:** El usuario pulsa "Añadir fecha", selecciona una fecha de un calendario y confirma. El sistema crea un nuevo registro en `RecurrenceExceptions` con `isUserGenerated = 1`.  
     4.  **Eliminar Excepción:** El usuario elimina una fecha de la lista de excepciones. El sistema elimina el registro correspondiente de `RecurrenceExceptions`.  
 -   **Postcondición:** La próxima vez que el `TaskGenerationService` se ejecute, tendrá en cuenta estas excepciones para no generar tareas en las fechas canceladas.  
   
@@ -346,7 +346,7 @@ Esta sección cubre la interacción con las instancias de tareas concretas.
     2.  El sistema muestra un formulario para crear una `Task`.  
     3.  El usuario introduce un `title`, una `date`, y opcionalmente otros detalles (hora, descripción, etc.).  
     4.  El usuario confirma.  
-    5.  El sistema crea un nuevo registro `Task` con `workplan_id = NULL` y `task_template_id = NULL`. Se le asigna un `note_group_id` nuevo y único.  
+    5.  El sistema crea un nuevo registro `Task` con `workPlanId = NULL` y `taskTemplateId = NULL`. Se le asigna un `noteGroupId` nuevo y único.  
     6.  La nueva tarea aparece en la vista de calendario/lista para el día especificado.  
   
 ### 5.2. Ver Detalles de una Tarea  
@@ -370,7 +370,7 @@ Esta sección cubre la interacción con las instancias de tareas concretas.
         - El sistema actualiza directamente la fila en la tabla `Task` y se asegura de que el flag `wasModified` esté a `true`.  
     3.  **Caso B: La tarea es virtual** (generada por el `TaskGenerationService`).  
         - Al guardar la modificación, el sistema ejecuta una **única operación `INSERT`** en la tabla `Task` con los nuevos datos.
-        - La nueva tarea concreta tendrá el `task_template_id` de su origen y el flag `wasModified` se establecerá a `true`.
+        - La nueva tarea concreta tendrá el `taskTemplateId` de su origen y el flag `wasModified` se establecerá a `true`.
 -   **Postcondición:** La tarea ahora es una `Task` concreta en la base de datos. El motor de generación la usará con prioridad sobre la ocurrencia virtual de la misma fecha, sin necesidad de una `RecurrenceException`.  
   
 ### 5.4. Completar/Descompletar una Tarea  
@@ -393,7 +393,7 @@ Esta sección cubre la interacción con las instancias de tareas concretas.
         - El sistema realiza un **borrado lógico (soft delete)**, estableciendo el flag `wasDeleted` de la `Task` a `true`.  
         - La tarea se oculta de las vistas estándar.  
     3.  **Caso B: La tarea es virtual.**  
-        - El sistema realiza una **cancelación de ocurrencia**, creando un registro en la tabla `RecurrenceExceptions` para esa fecha (`is_user_generated = 1`).  
+        - El sistema realiza una **cancelación de ocurrencia**, creando un registro en la tabla `RecurrenceExceptions` para esa fecha (`isUserGenerated = 1`).  
 -   **Postcondición:** La tarea desaparece de la vista del usuario.  
   
 ### 5.6. Completar/Descompletar una Subtarea  
@@ -404,7 +404,7 @@ Esta sección cubre la interacción con las instancias de tareas concretas.
 -   **Flujo Principal:**  
     1.  Cuando se genera una `Task` a partir de una plantilla, el sistema crea automáticamente las `Subtasks` correspondientes a partir de las `SubtaskTemplates`.  
     2.  El usuario interactúa con el checkbox de una `Subtask` en la lista.  
-    3.  El sistema actualiza el flag `is_completed` en el registro de esa `Subtask` específica.  
+    3.  El sistema actualiza el flag `isCompleted` en el registro de esa `Subtask` específica.  
 -   **Nota:** Completar todas las sub-tareas no completa automáticamente la tarea principal. Son acciones independientes.  
   
 ### 5.7. Restaurar una Tarea Eliminada Lógicamente  

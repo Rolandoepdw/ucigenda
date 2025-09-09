@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/mockito.dart';
 import 'package:mockito/annotations.dart';
+import 'package:mockito/mockito.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart';
 import 'package:ucigenda/modules/templates/domain/usecases/get_task_templates.dart';
@@ -22,7 +22,7 @@ void main() {
       // Arrange
       final tTaskTemplates = [
         TaskTemplate(
-          id: '1',
+          taskTemplateId: '1',
           noteGroupId: 'note1',
           title: 'Task 1',
           date: DateTime.now(),
@@ -30,7 +30,7 @@ void main() {
           isActive: true,
         ),
         TaskTemplate(
-          id: '2',
+          taskTemplateId: '2',
           noteGroupId: 'note2',
           title: 'Task 2',
           date: DateTime.now(),
@@ -38,8 +38,9 @@ void main() {
           isActive: true,
         ),
       ];
-      when(mockRepository.getTaskTemplates())
-          .thenAnswer((_) async => tTaskTemplates);
+      when(
+        mockRepository.getTaskTemplates(),
+      ).thenAnswer((_) async => tTaskTemplates);
 
       // Act
       final result = await usecase();

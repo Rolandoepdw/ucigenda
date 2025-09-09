@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/mockito.dart';
 import 'package:mockito/annotations.dart';
+import 'package:mockito/mockito.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart';
 import 'package:ucigenda/modules/templates/domain/usecases/get_task_template_by_id.dart';
@@ -22,15 +22,16 @@ void main() {
       // Arrange
       const tId = '1';
       final tTaskTemplate = TaskTemplate(
-        id: tId,
+        taskTemplateId: tId,
         noteGroupId: 'note1',
         title: 'Task 1',
         date: DateTime.now(),
         isScheduled: true,
         isActive: true,
       );
-      when(mockRepository.getTaskTemplateById(any))
-          .thenAnswer((_) async => tTaskTemplate);
+      when(
+        mockRepository.getTaskTemplateById(any),
+      ).thenAnswer((_) async => tTaskTemplate);
 
       // Act
       final result = await usecase(tId);
@@ -44,8 +45,9 @@ void main() {
     test('should return null when no TaskTemplate is found', () async {
       // Arrange
       const tId = '1';
-      when(mockRepository.getTaskTemplateById(any))
-          .thenAnswer((_) async => null);
+      when(
+        mockRepository.getTaskTemplateById(any),
+      ).thenAnswer((_) async => null);
 
       // Act
       final result = await usecase(tId);

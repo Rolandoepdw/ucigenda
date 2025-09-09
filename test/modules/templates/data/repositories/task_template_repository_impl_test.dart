@@ -13,7 +13,7 @@ void main() {
 
   late TaskTemplateRepository repository;
 
-  setUpAll(() {
+  setUpAll(() async {
     setupServiceLocator();
     repository = getIt<TaskTemplateRepository>();
   });
@@ -25,7 +25,8 @@ void main() {
   group('TaskTemplateRepository', () {
     test('insertTaskTemplate and getTaskTemplateById', () async {
       final taskTemplate = TaskTemplate(
-        id: 'test_id',
+        taskTemplateId: 'test_id',
+        projectId: 'dummy_project_id',
         noteGroupId: 'note_group_id',
         title: 'Test Task Template',
         date: DateTime.now(),
@@ -38,13 +39,14 @@ void main() {
       final result = await repository.getTaskTemplateById('test_id');
 
       expect(result, isNotNull);
-      expect(result!.id, 'test_id');
+      expect(result!.taskTemplateId, 'test_id');
       expect(result.title, 'Test Task Template');
     });
 
     test('getTaskTemplates', () async {
       final taskTemplate1 = TaskTemplate(
-        id: 'test_id_1',
+        taskTemplateId: 'test_id_1',
+        projectId: 'dummy_project_id',
         noteGroupId: 'note_group_id_1',
         title: 'Test Task Template 1',
         date: DateTime.now(),
@@ -52,7 +54,8 @@ void main() {
         isActive: true,
       );
       final taskTemplate2 = TaskTemplate(
-        id: 'test_id_2',
+        taskTemplateId: 'test_id_2',
+        projectId: 'dummy_project_id',
         noteGroupId: 'note_group_id_2',
         title: 'Test Task Template 2',
         date: DateTime.now(),
@@ -71,7 +74,8 @@ void main() {
 
     test('updateTaskTemplate', () async {
       final taskTemplate = TaskTemplate(
-        id: 'test_id_4',
+        taskTemplateId: 'test_id_4',
+        projectId: 'dummy_project_id',
         noteGroupId: 'note_group_id_4',
         title: 'Test Task Template 4',
         date: DateTime.now(),
@@ -93,7 +97,8 @@ void main() {
 
     test('deleteTaskTemplate', () async {
       final taskTemplate = TaskTemplate(
-        id: 'test_id_3',
+        taskTemplateId: 'test_id_3',
+        projectId: 'dummy_project_id',
         noteGroupId: 'note_group_id_3',
         title: 'Test Task Template 3',
         date: DateTime.now(),

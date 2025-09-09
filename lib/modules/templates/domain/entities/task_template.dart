@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 class TaskTemplate extends Equatable {
-  final String id;
+  final String taskTemplateId;
   final String? projectId;
   final String noteGroupId;
   final String title;
@@ -16,7 +16,7 @@ class TaskTemplate extends Equatable {
   final bool isActive;
 
   const TaskTemplate({
-    required this.id,
+    required this.taskTemplateId,
     required this.noteGroupId,
     required this.title,
     required this.date,
@@ -33,7 +33,7 @@ class TaskTemplate extends Equatable {
 
   @override
   List<Object?> get props => [
-    id,
+    taskTemplateId,
     projectId,
     noteGroupId,
     title,
@@ -49,7 +49,7 @@ class TaskTemplate extends Equatable {
   ];
 
   TaskTemplate copyWith({
-    String? id,
+    String? taskTemplateId,
     String? projectId,
     String? noteGroupId,
     String? title,
@@ -64,7 +64,7 @@ class TaskTemplate extends Equatable {
     bool? isActive,
   }) {
     return TaskTemplate(
-      id: id ?? this.id,
+      taskTemplateId: taskTemplateId ?? this.taskTemplateId,
       projectId: projectId ?? this.projectId,
       noteGroupId: noteGroupId ?? this.noteGroupId,
       title: title ?? this.title,
@@ -82,9 +82,9 @@ class TaskTemplate extends Equatable {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'project_id': projectId,
-      'note_group_id': noteGroupId,
+      'taskTemplateId': taskTemplateId,
+      'projectId': projectId,
+      'noteGroupId': noteGroupId,
       'title': title,
       'description': description,
       'rrule': rrule,
@@ -94,15 +94,15 @@ class TaskTemplate extends Equatable {
       'location': location,
       'color': color,
       'isScheduled': isScheduled ? 1 : 0,
-      'is_active': isActive ? 1 : 0,
+      'isActive': isActive ? 1 : 0,
     };
   }
 
   factory TaskTemplate.fromMap(Map<String, dynamic> map) {
     return TaskTemplate(
-      id: map['id'] as String,
-      projectId: map['project_id'] as String?,
-      noteGroupId: map['note_group_id'] as String,
+      taskTemplateId: map['taskTemplateId'] as String,
+      projectId: map['projectId'] as String?,
+      noteGroupId: map['noteGroupId'] as String,
       title: map['title'] as String,
       description: map['description'] as String?,
       rrule: map['rrule'] as String?,
@@ -112,7 +112,7 @@ class TaskTemplate extends Equatable {
       location: map['location'] as String?,
       color: map['color'] as int?,
       isScheduled: (map['isScheduled'] as int) == 1,
-      isActive: (map['is_active'] as int) == 1,
+      isActive: (map['isActive'] as int) == 1,
     );
   }
 
@@ -127,5 +127,5 @@ class TaskTemplate extends Equatable {
       identical(this, other) ||
       other is TaskTemplate &&
           runtimeType == other.runtimeType &&
-          id == other.id;
+          taskTemplateId == other.taskTemplateId;
 }

@@ -11,7 +11,7 @@ class TaskTemplateLocalDataSource implements TaskTemplateDataSource {
   Future<void> deleteTaskTemplate(String id) async {
     await _databaseRepository.delete(
       'TaskTemplates',
-      where: 'id = ?',
+      where: 'taskTemplateId = ?',
       whereArgs: [id],
     );
   }
@@ -20,7 +20,7 @@ class TaskTemplateLocalDataSource implements TaskTemplateDataSource {
   Future<TaskTemplate?> getTaskTemplateById(String id) async {
     final maps = await _databaseRepository.query(
       'TaskTemplates',
-      where: 'id = ?',
+      where: 'taskTemplateId = ?',
       whereArgs: [id],
     );
 
@@ -48,8 +48,27 @@ class TaskTemplateLocalDataSource implements TaskTemplateDataSource {
     await _databaseRepository.update(
       'TaskTemplates',
       taskTemplate.toMap(),
-      where: 'id = ?',
-      whereArgs: [taskTemplate.id],
+      where: 'taskTemplateId = ?',
+      whereArgs: [taskTemplate.taskTemplateId],
     );
+  }
+
+  @override
+  Future<List<TaskTemplate>> getTaskTemplatesByTemplateIdAndDateRange(
+    String taskTemplateId,
+    DateTime startDate,
+    DateTime endDate,
+  ) async {
+    final maps = await _databaseRepository.query(
+      'TaskTemplates',
+      where: 'taskTemplateId = ? AND date BETWEEN ? AND ?',
+      whereArgs: [
+        taskTemplateId,
+        startDate.toIso8601String(),
+        endDate.toIso8601String(),
+      ],
+    );
+
+    return maps.map((map) => TaskTemplate.fromMap(map)).toList();
   }
 }
