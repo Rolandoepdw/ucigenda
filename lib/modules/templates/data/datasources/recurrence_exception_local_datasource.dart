@@ -1,6 +1,6 @@
 import 'package:ucigenda/core/services/db/database_repository.dart';
-import 'package:ucigenda/modules/recurrence_exceptions/data/datasources/recurrence_exception_datasource.dart';
-import 'package:ucigenda/modules/recurrence_exceptions/domain/entities/recurrence_exception.dart';
+import 'package:ucigenda/modules/templates/data/datasources/recurrence_exception_datasource.dart';
+import 'package:ucigenda/modules/templates/domain/entities/recurrence_exception.dart';
 
 class RecurrenceExceptionLocalDataSource
     implements RecurrenceExceptionDataSource {

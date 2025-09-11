@@ -1,6 +1,6 @@
-import 'package:ucigenda/modules/recurrence_exceptions/domain/entities/recurrence_exception.dart';
+import 'package:ucigenda/modules/templates/domain/entities/recurrence_exception.dart';
 
-abstract class RecurrenceExceptionRepository {
+abstract class RecurrenceExceptionDataSource {
   Future<List<RecurrenceException>> getRecurrenceExceptions();
 
   Future<RecurrenceException?> getRecurrenceExceptionById(String id);

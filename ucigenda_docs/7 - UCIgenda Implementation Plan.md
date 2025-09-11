@@ -35,7 +35,7 @@ tags:
     2.  **Lógica de `RecurrenceExceptions`**: Implementar entidad, repositorio, casos de uso y pruebas.  
     3.  **Implementar `TaskGenerationService`**: Implementar el motor de recurrencia y sus pruebas unitarias exhaustivas.  
     4.  **Lógica de `Task`**: Implementar entidad, repositorio, casos de uso y pruebas.  
-    5.  **Lógica de `WorkPlan`**: Implementar entidad, repositorio y el caso de uso `CreateWorkPlanUseCase` que consume el `TaskGenerationService`.  
+    5.  **Lógica de `WorkPlan`**: Implementar entidad, repositorio, casos de uso y pruebas.  
 -   **Criterio de Finalización:** Toda la lógica del núcleo (plantillas, excepciones, generador, tareas, planes) está implementada y cubierta por pruebas unitarias y de integración.  
   
 ---  

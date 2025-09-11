@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:equatable/equatable.dart';
 
 class TaskTemplate extends Equatable {
@@ -11,7 +13,7 @@ class TaskTemplate extends Equatable {
   final String? startTime;
   final String? endTime;
   final String? location;
-  final int? color;
+  final Color? color;
   final bool isScheduled;
   final bool isActive;
 
@@ -59,7 +61,7 @@ class TaskTemplate extends Equatable {
     String? startTime,
     String? endTime,
     String? location,
-    int? color,
+    Color? color,
     bool? isScheduled,
     bool? isActive,
   }) {
@@ -92,7 +94,7 @@ class TaskTemplate extends Equatable {
       'startTime': startTime,
       'endTime': endTime,
       'location': location,
-      'color': color,
+      'color': color?.toARGB32(),
       'isScheduled': isScheduled ? 1 : 0,
       'isActive': isActive ? 1 : 0,
     };
@@ -110,7 +112,7 @@ class TaskTemplate extends Equatable {
       startTime: map['startTime'] as String?,
       endTime: map['endTime'] as String?,
       location: map['location'] as String?,
-      color: map['color'] as int?,
+      color: map['color'] != null ? Color(map['color'] as int) : null,
       isScheduled: (map['isScheduled'] as int) == 1,
       isActive: (map['isActive'] as int) == 1,
     );
