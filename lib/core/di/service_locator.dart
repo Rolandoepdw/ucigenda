@@ -2,6 +2,10 @@ import 'package:get_it/get_it.dart';
 import 'package:ucigenda/core/services/db/database_repository.dart';
 import 'package:ucigenda/core/services/db/sqflite_database_repository.dart';
 import 'package:ucigenda/core/utils/uuid_generator.dart';
+import 'package:ucigenda/modules/planning/data/datasources/task_datasource.dart';
+import 'package:ucigenda/modules/planning/data/datasources/task_local_datasource.dart';
+import 'package:ucigenda/modules/planning/data/repositories/task_repository_impl.dart';
+import 'package:ucigenda/modules/planning/domain/repositories/task_repository.dart';
 import 'package:ucigenda/modules/templates/data/datasources/recurrence_exception_datasource.dart';
 import 'package:ucigenda/modules/templates/data/datasources/recurrence_exception_local_datasource.dart';
 import 'package:ucigenda/modules/templates/data/datasources/task_template_datasource.dart';
@@ -34,5 +38,8 @@ void setupServiceLocator() {
     )
     ..registerLazySingleton<RecurrenceExceptionRepository>(
       () => RecurrenceExceptionRepositoryImpl(getIt()),
-    );
+    )
+    //-------------------------------------------------------------------- Tasks
+    ..registerLazySingleton<TaskDataSource>(() => TaskLocalDataSource(getIt()))
+    ..registerLazySingleton<TaskRepository>(() => TaskRepositoryImpl(getIt()));
 }

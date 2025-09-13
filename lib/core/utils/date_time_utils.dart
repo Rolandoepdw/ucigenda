@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 /// A utility class for handling common date and time operations.
 class DateTimeUtils {
   /// Converts a [DateTime] object to a UTC ISO 8601 string.
@@ -23,5 +25,20 @@ class DateTimeUtils {
     final nextMonth = DateTime(date.year, date.month + 1);
     // Subtract one microsecond to get the last moment of the current month
     return nextMonth.subtract(const Duration(microseconds: 1));
+  }
+
+  /// Converts an integer (minutes since midnight) to a [TimeOfDay] object.
+  /// Returns null if the input is null.
+  static TimeOfDay? fromMinutesSinceMidnight(int? minutes) {
+    if (minutes == null) {
+      return null;
+    }
+    return TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60);
+  }
+
+  /// Converts a [TimeOfDay] object to an integer (minutes since midnight).
+  /// Returns null if the input is null.
+  static int? toMinutesSinceMidnight(TimeOfDay? timeOfDay) {
+    return timeOfDay != null ? timeOfDay.hour * 60 + timeOfDay.minute : null;
   }
 }

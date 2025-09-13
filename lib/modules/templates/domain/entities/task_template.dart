@@ -1,6 +1,6 @@
-import 'dart:ui';
-
 import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
+import 'package:ucigenda/core/utils/date_time_utils.dart';
 
 class TaskTemplate extends Equatable {
   final String taskTemplateId;
@@ -10,10 +10,10 @@ class TaskTemplate extends Equatable {
   final String? description;
   final String? rrule;
   final DateTime date;
-  final String? startTime;
-  final String? endTime;
+  final TimeOfDay? startTime;
+  final TimeOfDay? endTime;
   final String? location;
-  final Color? color;
+  final Color color;
   final bool isScheduled;
   final bool isActive;
 
@@ -24,13 +24,13 @@ class TaskTemplate extends Equatable {
     required this.date,
     required this.isScheduled,
     required this.isActive,
+    required this.color,
     this.projectId,
     this.description,
     this.rrule,
     this.startTime,
     this.endTime,
     this.location,
-    this.color,
   });
 
   @override
@@ -58,8 +58,8 @@ class TaskTemplate extends Equatable {
     String? description,
     String? rrule,
     DateTime? date,
-    String? startTime,
-    String? endTime,
+    TimeOfDay? startTime,
+    TimeOfDay? endTime,
     String? location,
     Color? color,
     bool? isScheduled,
@@ -91,10 +91,10 @@ class TaskTemplate extends Equatable {
       'description': description,
       'rrule': rrule,
       'date': date.toIso8601String(),
-      'startTime': startTime,
-      'endTime': endTime,
+      'startTime': DateTimeUtils.toMinutesSinceMidnight(startTime),
+      'endTime': DateTimeUtils.toMinutesSinceMidnight(endTime),
       'location': location,
-      'color': color?.toARGB32(),
+      'color': color.toARGB32(),
       'isScheduled': isScheduled ? 1 : 0,
       'isActive': isActive ? 1 : 0,
     };
@@ -109,10 +109,12 @@ class TaskTemplate extends Equatable {
       description: map['description'] as String?,
       rrule: map['rrule'] as String?,
       date: DateTime.parse(map['date'] as String),
-      startTime: map['startTime'] as String?,
-      endTime: map['endTime'] as String?,
+      startTime: DateTimeUtils.fromMinutesSinceMidnight(
+        map['startTime'] as int?,
+      ),
+      endTime: DateTimeUtils.fromMinutesSinceMidnight(map['endTime'] as int?),
       location: map['location'] as String?,
-      color: map['color'] != null ? Color(map['color'] as int) : null,
+      color: Color(map['color'] as int),
       isScheduled: (map['isScheduled'] as int) == 1,
       isActive: (map['isActive'] as int) == 1,
     );

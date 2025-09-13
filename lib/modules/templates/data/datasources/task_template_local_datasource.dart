@@ -52,23 +52,4 @@ class TaskTemplateLocalDataSource implements TaskTemplateDataSource {
       whereArgs: [taskTemplate.taskTemplateId],
     );
   }
-
-  @override
-  Future<List<TaskTemplate>> getTaskTemplatesByTemplateIdAndDateRange(
-    String taskTemplateId,
-    DateTime startDate,
-    DateTime endDate,
-  ) async {
-    final maps = await _databaseRepository.query(
-      'TaskTemplates',
-      where: 'taskTemplateId = ? AND date BETWEEN ? AND ?',
-      whereArgs: [
-        taskTemplateId,
-        startDate.toIso8601String(),
-        endDate.toIso8601String(),
-      ],
-    );
-
-    return maps.map((map) => TaskTemplate.fromMap(map)).toList();
-  }
 }
