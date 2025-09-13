@@ -49,9 +49,9 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
     - [x] Escribir pruebas de integración para el Repositorio.
     - [x] Implementar los Casos de Uso.
     - [x] Escribir pruebas unitarias para los Casos de Uso.
-  - [ ] **`TaskGenerationService`:**
-    - [ ] Implementar el servicio de dominio.
-    - [ ] Escribir pruebas unitarias exhaustivas para el servicio.
+  - [x] **`TaskGenerationService`:**
+    - [x] Implementar el servicio de dominio.
+    - [x] Escribir pruebas unitarias exhaustivas para el servicio.
   - [ ] **Lógica de `WorkPlan`:**
     - [ ] Implementar la Entidad `WorkPlan`.
     - [ ] Implementar el Repositorio (interfaz y clase) y la Fuente de Datos.

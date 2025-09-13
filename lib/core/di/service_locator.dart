@@ -6,6 +6,7 @@ import 'package:ucigenda/modules/planning/data/datasources/task_datasource.dart'
 import 'package:ucigenda/modules/planning/data/datasources/task_local_datasource.dart';
 import 'package:ucigenda/modules/planning/data/repositories/task_repository_impl.dart';
 import 'package:ucigenda/modules/planning/domain/repositories/task_repository.dart';
+import 'package:ucigenda/modules/planning/domain/services/task_generation_service.dart';
 import 'package:ucigenda/modules/templates/data/datasources/recurrence_exception_datasource.dart';
 import 'package:ucigenda/modules/templates/data/datasources/recurrence_exception_local_datasource.dart';
 import 'package:ucigenda/modules/templates/data/datasources/task_template_datasource.dart';
@@ -41,5 +42,9 @@ void setupServiceLocator() {
     )
     //-------------------------------------------------------------------- Tasks
     ..registerLazySingleton<TaskDataSource>(() => TaskLocalDataSource(getIt()))
-    ..registerLazySingleton<TaskRepository>(() => TaskRepositoryImpl(getIt()));
+    ..registerLazySingleton<TaskRepository>(() => TaskRepositoryImpl(getIt()))
+    //---------------------------------------------------------- Domain Services
+    ..registerLazySingleton<TaskGenerationService>(
+      () => TaskGenerationService(getIt(), getIt(), getIt()),
+    );
 }
