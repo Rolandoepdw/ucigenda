@@ -54,6 +54,19 @@ class MockRecurrenceExceptionRepository extends _i1.Mock
           as _i3.Future<_i4.RecurrenceException?>);
 
   @override
+  _i3.Future<List<_i4.RecurrenceException>>
+  getRecurrenceExceptionsByTaskTemplateId(String? taskTemplateId) =>
+      (super.noSuchMethod(
+            Invocation.method(#getRecurrenceExceptionsByTaskTemplateId, [
+              taskTemplateId,
+            ]),
+            returnValue: _i3.Future<List<_i4.RecurrenceException>>.value(
+              <_i4.RecurrenceException>[],
+            ),
+          )
+          as _i3.Future<List<_i4.RecurrenceException>>);
+
+  @override
   _i3.Future<void> insertRecurrenceException(
     _i4.RecurrenceException? recurrenceException,
   ) =>
@@ -87,17 +100,4 @@ class MockRecurrenceExceptionRepository extends _i1.Mock
             returnValueForMissingStub: _i3.Future<void>.value(),
           )
           as _i3.Future<void>);
-
-  @override
-  _i3.Future<List<_i4.RecurrenceException>>
-  getRecurrenceExceptionsByTaskTemplateId(String? taskTemplateId) =>
-      (super.noSuchMethod(
-            Invocation.method(#getRecurrenceExceptionsByTaskTemplateId, [
-              taskTemplateId,
-            ]),
-            returnValue: _i3.Future<List<_i4.RecurrenceException>>.value(
-              <_i4.RecurrenceException>[],
-            ),
-          )
-          as _i3.Future<List<_i4.RecurrenceException>>);
 }

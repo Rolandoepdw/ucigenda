@@ -36,28 +36,20 @@ class MockWorkPlanRepository extends _i1.Mock
   }
 
   @override
-  _i3.Future<_i4.WorkPlan?> getWorkPlanById(String? id) =>
-      (super.noSuchMethod(
-            Invocation.method(#getWorkPlanById, [id]),
-            returnValue: _i3.Future<_i4.WorkPlan?>.value(),
-          )
-          as _i3.Future<_i4.WorkPlan?>);
-
-  @override
-  _i3.Future<_i4.WorkPlan?> getActiveWorkPlan() =>
-      (super.noSuchMethod(
-            Invocation.method(#getActiveWorkPlan, []),
-            returnValue: _i3.Future<_i4.WorkPlan?>.value(),
-          )
-          as _i3.Future<_i4.WorkPlan?>);
-
-  @override
   _i3.Future<List<_i4.WorkPlan>> getWorkPlans() =>
       (super.noSuchMethod(
             Invocation.method(#getWorkPlans, []),
             returnValue: _i3.Future<List<_i4.WorkPlan>>.value(<_i4.WorkPlan>[]),
           )
           as _i3.Future<List<_i4.WorkPlan>>);
+
+  @override
+  _i3.Future<_i4.WorkPlan?> getWorkPlanById(String? id) =>
+      (super.noSuchMethod(
+            Invocation.method(#getWorkPlanById, [id]),
+            returnValue: _i3.Future<_i4.WorkPlan?>.value(),
+          )
+          as _i3.Future<_i4.WorkPlan?>);
 
   @override
   _i3.Future<void> insertWorkPlan(_i4.WorkPlan? workPlan) =>

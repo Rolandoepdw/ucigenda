@@ -34,14 +34,6 @@ class MockTaskRepository extends _i1.Mock implements _i2.TaskRepository {
   }
 
   @override
-  _i3.Future<_i4.Task?> getTaskById(String? id) =>
-      (super.noSuchMethod(
-            Invocation.method(#getTaskById, [id]),
-            returnValue: _i3.Future<_i4.Task?>.value(),
-          )
-          as _i3.Future<_i4.Task?>);
-
-  @override
   _i3.Future<List<_i4.Task>> getTasks() =>
       (super.noSuchMethod(
             Invocation.method(#getTasks, []),
@@ -50,9 +42,17 @@ class MockTaskRepository extends _i1.Mock implements _i2.TaskRepository {
           as _i3.Future<List<_i4.Task>>);
 
   @override
-  _i3.Future<List<_i4.Task>> getTasksForWorkPlan(String? workPlanId) =>
+  _i3.Future<_i4.Task?> getTaskById(String? id) =>
       (super.noSuchMethod(
-            Invocation.method(#getTasksForWorkPlan, [workPlanId]),
+            Invocation.method(#getTaskById, [id]),
+            returnValue: _i3.Future<_i4.Task?>.value(),
+          )
+          as _i3.Future<_i4.Task?>);
+
+  @override
+  _i3.Future<List<_i4.Task>> getFutureTasksForTemplate(String? templateId) =>
+      (super.noSuchMethod(
+            Invocation.method(#getFutureTasksForTemplate, [templateId]),
             returnValue: _i3.Future<List<_i4.Task>>.value(<_i4.Task>[]),
           )
           as _i3.Future<List<_i4.Task>>);
@@ -61,15 +61,6 @@ class MockTaskRepository extends _i1.Mock implements _i2.TaskRepository {
   _i3.Future<void> insertTask(_i4.Task? task) =>
       (super.noSuchMethod(
             Invocation.method(#insertTask, [task]),
-            returnValue: _i3.Future<void>.value(),
-            returnValueForMissingStub: _i3.Future<void>.value(),
-          )
-          as _i3.Future<void>);
-
-  @override
-  _i3.Future<void> insertTasks(List<_i4.Task>? tasks) =>
-      (super.noSuchMethod(
-            Invocation.method(#insertTasks, [tasks]),
             returnValue: _i3.Future<void>.value(),
             returnValueForMissingStub: _i3.Future<void>.value(),
           )
@@ -85,6 +76,15 @@ class MockTaskRepository extends _i1.Mock implements _i2.TaskRepository {
           as _i3.Future<void>);
 
   @override
+  _i3.Future<void> bulkUpdateTasks(List<_i4.Task>? tasks) =>
+      (super.noSuchMethod(
+            Invocation.method(#bulkUpdateTasks, [tasks]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
   _i3.Future<void> deleteTask(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#deleteTask, [id]),
@@ -92,4 +92,32 @@ class MockTaskRepository extends _i1.Mock implements _i2.TaskRepository {
             returnValueForMissingStub: _i3.Future<void>.value(),
           )
           as _i3.Future<void>);
+
+  @override
+  _i3.Future<void> deleteAllFutureTasksForTemplate(String? templateId) =>
+      (super.noSuchMethod(
+            Invocation.method(#deleteAllFutureTasksForTemplate, [templateId]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
+  _i3.Future<void> deleteUnmodifiedFutureTasksForTemplate(String? templateId) =>
+      (super.noSuchMethod(
+            Invocation.method(#deleteUnmodifiedFutureTasksForTemplate, [
+              templateId,
+            ]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
+  _i3.Future<bool> hasTasksInWorkPlan(String? templateId) =>
+      (super.noSuchMethod(
+            Invocation.method(#hasTasksInWorkPlan, [templateId]),
+            returnValue: _i3.Future<bool>.value(false),
+          )
+          as _i3.Future<bool>);
 }

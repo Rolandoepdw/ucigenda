@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
+import 'package:ucigenda/modules/planning/domain/repositories/task_repository.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart';
 import 'package:ucigenda/modules/templates/domain/usecases/delete_task_template.dart';
@@ -12,12 +13,14 @@ import 'package:ucigenda/modules/templates/domain/usecases/update_task_template.
 
 import 'task_template_usecases_test.mocks.dart';
 
-@GenerateMocks([TaskTemplateRepository])
+@GenerateMocks([TaskTemplateRepository, TaskRepository])
 void main() {
-  late MockTaskTemplateRepository mockRepository;
+  late MockTaskTemplateRepository mockTaskTemplateRepository;
+  late MockTaskRepository mockTaskRepository;
 
   setUp(() {
-    mockRepository = MockTaskTemplateRepository();
+    mockTaskTemplateRepository = MockTaskTemplateRepository();
+    mockTaskRepository = MockTaskRepository();
   });
 
   group('Task Template Use Cases', () {
@@ -26,22 +29,46 @@ void main() {
       late DeleteTaskTemplate usecase;
 
       setUp(() {
-        usecase = DeleteTaskTemplate(mockRepository);
+        usecase = DeleteTaskTemplate(
+          mockTaskTemplateRepository,
+          mockTaskRepository,
+        );
       });
 
-      test('should delete a TaskTemplate from the repository', () async {
+      test(
+          'should delete a TaskTemplate when it is not used in any work plan', () async {
         // Arrange
         const tId = '1';
+        when(mockTaskRepository.hasTasksInWorkPlan(any))
+            .thenAnswer((_) async => false);
         when(
-          mockRepository.deleteTaskTemplate(any),
+          mockTaskTemplateRepository.deleteTaskTemplate(any),
         ).thenAnswer((_) async => Future.value(null));
 
         // Act
         await usecase(tId);
 
         // Assert
-        verify(mockRepository.deleteTaskTemplate(tId));
-        verifyNoMoreInteractions(mockRepository);
+        verify(mockTaskRepository.hasTasksInWorkPlan(tId));
+        verify(mockTaskTemplateRepository.deleteTaskTemplate(tId));
+        verifyNoMoreInteractions(mockTaskRepository);
+        verifyNoMoreInteractions(mockTaskTemplateRepository);
+      });
+
+      test('should throw TemplateInUseException when deleting a template in use', () async {
+         // Arrange
+        const tId = '1';
+        when(mockTaskRepository.hasTasksInWorkPlan(any))
+            .thenAnswer((_) async => true);
+
+        // Act
+        final call = usecase(tId);
+
+        // Assert
+        expect(() => call, throwsA(isA<TemplateInUseException>()));
+        verify(mockTaskRepository.hasTasksInWorkPlan(tId));
+        verifyNoMoreInteractions(mockTaskRepository);
+        verifyNoMoreInteractions(mockTaskTemplateRepository);
       });
     });
 
@@ -50,7 +77,7 @@ void main() {
       late GetTaskTemplateById usecase;
 
       setUp(() {
-        usecase = GetTaskTemplateById(mockRepository);
+        usecase = GetTaskTemplateById(mockTaskTemplateRepository);
       });
 
       test('should get a TaskTemplate by id from the repository', () async {
@@ -67,7 +94,7 @@ void main() {
           description: 'Task description',
         );
         when(
-          mockRepository.getTaskTemplateById(any),
+          mockTaskTemplateRepository.getTaskTemplateById(any),
         ).thenAnswer((_) async => tTaskTemplate);
 
         // Act
@@ -75,15 +102,15 @@ void main() {
 
         // Assert
         expect(result, tTaskTemplate);
-        verify(mockRepository.getTaskTemplateById(tId));
-        verifyNoMoreInteractions(mockRepository);
+        verify(mockTaskTemplateRepository.getTaskTemplateById(tId));
+        verifyNoMoreInteractions(mockTaskTemplateRepository);
       });
 
       test('should return null when no TaskTemplate is found', () async {
         // Arrange
         const tId = '1';
         when(
-          mockRepository.getTaskTemplateById(any),
+          mockTaskTemplateRepository.getTaskTemplateById(any),
         ).thenAnswer((_) async => null);
 
         // Act
@@ -91,8 +118,8 @@ void main() {
 
         // Assert
         expect(result, isNull);
-        verify(mockRepository.getTaskTemplateById(tId));
-        verifyNoMoreInteractions(mockRepository);
+        verify(mockTaskTemplateRepository.getTaskTemplateById(tId));
+        verifyNoMoreInteractions(mockTaskTemplateRepository);
       });
     });
 
@@ -101,7 +128,7 @@ void main() {
       late GetTaskTemplates usecase;
 
       setUp(() {
-        usecase = GetTaskTemplates(mockRepository);
+        usecase = GetTaskTemplates(mockTaskTemplateRepository);
       });
 
       test('should get a list of TaskTemplates from the repository', () async {
@@ -129,7 +156,7 @@ void main() {
           ),
         ];
         when(
-          mockRepository.getTaskTemplates(),
+          mockTaskTemplateRepository.getTaskTemplates(),
         ).thenAnswer((_) async => tTaskTemplates);
 
         // Act
@@ -137,8 +164,8 @@ void main() {
 
         // Assert
         expect(result, tTaskTemplates);
-        verify(mockRepository.getTaskTemplates());
-        verifyNoMoreInteractions(mockRepository);
+        verify(mockTaskTemplateRepository.getTaskTemplates());
+        verifyNoMoreInteractions(mockTaskTemplateRepository);
       });
     });
 
@@ -147,7 +174,7 @@ void main() {
       late InsertTaskTemplate usecase;
 
       setUp(() {
-        usecase = InsertTaskTemplate(mockRepository);
+        usecase = InsertTaskTemplate(mockTaskTemplateRepository);
       });
 
       test('should insert a TaskTemplate into the repository', () async {
@@ -163,15 +190,15 @@ void main() {
           description: 'Task description',
         );
         when(
-          mockRepository.insertTaskTemplate(any),
+          mockTaskTemplateRepository.insertTaskTemplate(any),
         ).thenAnswer((_) async => Future.value(null));
 
         // Act
         await usecase(tTaskTemplate);
 
         // Assert
-        verify(mockRepository.insertTaskTemplate(tTaskTemplate));
-        verifyNoMoreInteractions(mockRepository);
+        verify(mockTaskTemplateRepository.insertTaskTemplate(tTaskTemplate));
+        verifyNoMoreInteractions(mockTaskTemplateRepository);
       });
     });
 
@@ -180,7 +207,7 @@ void main() {
       late UpdateTaskTemplate usecase;
 
       setUp(() {
-        usecase = UpdateTaskTemplate(mockRepository);
+        usecase = UpdateTaskTemplate(mockTaskTemplateRepository);
       });
 
       test('should update a TaskTemplate in the repository', () async {
@@ -196,15 +223,15 @@ void main() {
           description: 'Task description',
         );
         when(
-          mockRepository.updateTaskTemplate(any),
+          mockTaskTemplateRepository.updateTaskTemplate(any),
         ).thenAnswer((_) async => Future.value(null));
 
         // Act
         await usecase(tTaskTemplate);
 
         // Assert
-        verify(mockRepository.updateTaskTemplate(tTaskTemplate));
-        verifyNoMoreInteractions(mockRepository);
+        verify(mockTaskTemplateRepository.updateTaskTemplate(tTaskTemplate));
+        verifyNoMoreInteractions(mockTaskTemplateRepository);
       });
     });
   });

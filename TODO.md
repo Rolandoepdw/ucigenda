@@ -58,3 +58,24 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
     - [x] Escribir pruebas de integración para el Repositorio.
     - [x] Implementar los Casos de Uso.
     - [x] Escribir pruebas unitarias para los Casos de Uso.
+
+---
+
+### FASE 1.5: LÓGICA DE NEGOCIO AVANZADA Y CICLOS DE VIDA
+
+- [ ] **Objetivo: Implementar los flujos de trabajo complejos y las reglas de negocio que conectan las entidades.**
+  - [x] **Ciclo de Vida de `TaskTemplate` (Sincronización Inteligente):**
+    - [x] Implementar caso de uso para modificar una plantilla y sus `Task` futuras (Estrategias: "Actualizar Futuro", "Proteger Cambios", "Sobrescribir Todo").
+    - [x] Implementar caso de uso para el cambio de `rrule` (Estrategias: "Resetear Futuro", "Preservar Cambios").
+    - [x] Implementar caso de uso para archivar/desarchivar una plantilla (Estrategias: "Archivar y Limpiar", "Solo Archivar").
+    - [x] Implementar caso de uso para eliminar una plantilla (con validación de `WorkPlan`).
+  - [ ] **Ciclo de Vida de `Task`:**
+    - [ ] Implementar caso de uso para modificar una tarea virtual (la convierte en concreta con `wasModified = true`).
+    - [ ] Implementar caso de uso para completar/descompletar una tarea virtual (la convierte en concreta).
+    - [ ] Implementar caso de uso para eliminar una tarea (distinguir entre borrado lógico de `Task` concreta y creación de `RecurrenceException` para virtual).
+    - [ ] Implementar caso de uso para restaurar una `Task` con borrado lógico.
+  - [ ] **Ciclo de Vida de `WorkPlan`:**
+    - [ ] Implementar caso de uso para crear un `WorkPlan` (genera `Tasks` desde `TaskTemplates` seleccionadas).
+    - [ ] Implementar caso de uso para cerrar/reabrir un `WorkPlan`.
+    - [ ] Implementar caso de uso para eliminar un `WorkPlan` (borrado en cascada de `Tasks`).
+    - [ ] Implementar cálculo de estadísticas de `WorkPlan`.

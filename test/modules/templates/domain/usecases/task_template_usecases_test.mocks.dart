@@ -6,6 +6,9 @@
 import 'dart:async' as _i3;
 
 import 'package:mockito/mockito.dart' as _i1;
+import 'package:ucigenda/modules/planning/domain/entities/task.dart' as _i6;
+import 'package:ucigenda/modules/planning/domain/repositories/task_repository.dart'
+    as _i5;
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart'
     as _i4;
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart'
@@ -79,4 +82,101 @@ class MockTaskTemplateRepository extends _i1.Mock
             returnValueForMissingStub: _i3.Future<void>.value(),
           )
           as _i3.Future<void>);
+}
+
+/// A class which mocks [TaskRepository].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockTaskRepository extends _i1.Mock implements _i5.TaskRepository {
+  MockTaskRepository() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i3.Future<List<_i6.Task>> getTasks() =>
+      (super.noSuchMethod(
+            Invocation.method(#getTasks, []),
+            returnValue: _i3.Future<List<_i6.Task>>.value(<_i6.Task>[]),
+          )
+          as _i3.Future<List<_i6.Task>>);
+
+  @override
+  _i3.Future<_i6.Task?> getTaskById(String? id) =>
+      (super.noSuchMethod(
+            Invocation.method(#getTaskById, [id]),
+            returnValue: _i3.Future<_i6.Task?>.value(),
+          )
+          as _i3.Future<_i6.Task?>);
+
+  @override
+  _i3.Future<List<_i6.Task>> getFutureTasksForTemplate(String? templateId) =>
+      (super.noSuchMethod(
+            Invocation.method(#getFutureTasksForTemplate, [templateId]),
+            returnValue: _i3.Future<List<_i6.Task>>.value(<_i6.Task>[]),
+          )
+          as _i3.Future<List<_i6.Task>>);
+
+  @override
+  _i3.Future<void> insertTask(_i6.Task? task) =>
+      (super.noSuchMethod(
+            Invocation.method(#insertTask, [task]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
+  _i3.Future<void> updateTask(_i6.Task? task) =>
+      (super.noSuchMethod(
+            Invocation.method(#updateTask, [task]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
+  _i3.Future<void> bulkUpdateTasks(List<_i6.Task>? tasks) =>
+      (super.noSuchMethod(
+            Invocation.method(#bulkUpdateTasks, [tasks]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
+  _i3.Future<void> deleteTask(String? id) =>
+      (super.noSuchMethod(
+            Invocation.method(#deleteTask, [id]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
+  _i3.Future<void> deleteAllFutureTasksForTemplate(String? templateId) =>
+      (super.noSuchMethod(
+            Invocation.method(#deleteAllFutureTasksForTemplate, [templateId]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
+  _i3.Future<void> deleteUnmodifiedFutureTasksForTemplate(String? templateId) =>
+      (super.noSuchMethod(
+            Invocation.method(#deleteUnmodifiedFutureTasksForTemplate, [
+              templateId,
+            ]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
+  _i3.Future<bool> hasTasksInWorkPlan(String? templateId) =>
+      (super.noSuchMethod(
+            Invocation.method(#hasTasksInWorkPlan, [templateId]),
+            returnValue: _i3.Future<bool>.value(false),
+          )
+          as _i3.Future<bool>);
 }

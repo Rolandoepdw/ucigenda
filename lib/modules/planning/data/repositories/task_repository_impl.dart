@@ -21,6 +21,12 @@ class TaskRepositoryImpl implements TaskRepository {
   }
 
   @override
+  Future<List<Task>> getFutureTasksForTemplate(String templateId) async {
+    final taskMaps = await localDataSource.getFutureTasksForTemplate(templateId);
+    return taskMaps.map((map) => Task.fromMap(map)).toList();
+  }
+
+  @override
   Future<void> insertTask(Task task) async {
     await localDataSource.insertTask(task.toMap());
   }
@@ -31,7 +37,28 @@ class TaskRepositoryImpl implements TaskRepository {
   }
 
   @override
+  Future<void> bulkUpdateTasks(List<Task> tasks) async {
+    final taskMaps = tasks.map((t) => t.toMap()).toList();
+    await localDataSource.bulkUpdateTasks(taskMaps);
+  }
+
+  @override
   Future<void> deleteTask(String id) async {
     await localDataSource.deleteTask(id);
+  }
+
+  @override
+  Future<void> deleteAllFutureTasksForTemplate(String templateId) async {
+    await localDataSource.deleteAllFutureTasksForTemplate(templateId);
+  }
+
+  @override
+  Future<void> deleteUnmodifiedFutureTasksForTemplate(String templateId) async {
+    await localDataSource.deleteUnmodifiedFutureTasksForTemplate(templateId);
+  }
+
+  @override
+  Future<bool> hasTasksInWorkPlan(String templateId) async {
+    return await localDataSource.hasTasksInWorkPlan(templateId);
   }
 }
