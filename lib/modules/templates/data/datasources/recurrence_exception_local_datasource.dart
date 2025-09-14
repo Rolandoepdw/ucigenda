@@ -9,12 +9,10 @@ class RecurrenceExceptionLocalDataSource
   RecurrenceExceptionLocalDataSource(this._databaseRepository);
 
   @override
-  Future<void> deleteRecurrenceException(String id) async {
-    await _databaseRepository.delete(
-      'RecurrenceExceptions',
-      where: 'recurrenceExceptionId = ?',
-      whereArgs: [id],
-    );
+  Future<List<RecurrenceException>> getRecurrenceExceptions() async {
+    final maps = await _databaseRepository.query('RecurrenceExceptions');
+
+    return maps.map((map) => RecurrenceException.fromMap(map)).toList();
   }
 
   @override
@@ -33,8 +31,14 @@ class RecurrenceExceptionLocalDataSource
   }
 
   @override
-  Future<List<RecurrenceException>> getRecurrenceExceptions() async {
-    final maps = await _databaseRepository.query('RecurrenceExceptions');
+  Future<List<RecurrenceException>> getRecurrenceExceptionsForTaskTemplate(
+    String taskTemplateId,
+  ) async {
+    final maps = await _databaseRepository.query(
+      'RecurrenceExceptions',
+      where: 'taskTemplateId = ?',
+      whereArgs: [taskTemplateId],
+    );
 
     return maps.map((map) => RecurrenceException.fromMap(map)).toList();
   }
@@ -62,15 +66,11 @@ class RecurrenceExceptionLocalDataSource
   }
 
   @override
-  Future<List<RecurrenceException>> getRecurrenceExceptionsByTaskTemplateId(
-    String taskTemplateId,
-  ) async {
-    final maps = await _databaseRepository.query(
+  Future<void> deleteRecurrenceException(String id) async {
+    await _databaseRepository.delete(
       'RecurrenceExceptions',
-      where: 'taskTemplateId = ?',
-      whereArgs: [taskTemplateId],
+      where: 'recurrenceExceptionId = ?',
+      whereArgs: [id],
     );
-
-    return maps.map((map) => RecurrenceException.fromMap(map)).toList();
   }
 }

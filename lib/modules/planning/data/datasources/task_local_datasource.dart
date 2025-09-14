@@ -7,12 +7,8 @@ class TaskLocalDataSource implements TaskDataSource {
   TaskLocalDataSource(this.databaseRepository);
 
   @override
-  Future<void> deleteTask(String id) async {
-    await databaseRepository.delete(
-      'Tasks',
-      where: 'taskId = ?',
-      whereArgs: [id],
-    );
+  Future<List<Map<String, dynamic>>> getTasks() async {
+    return await databaseRepository.query('Tasks');
   }
 
   @override
@@ -23,11 +19,6 @@ class TaskLocalDataSource implements TaskDataSource {
       whereArgs: [id],
     );
     return result.isNotEmpty ? result.first : null;
-  }
-
-  @override
-  Future<List<Map<String, dynamic>>> getTasks() async {
-    return await databaseRepository.query('Tasks');
   }
 
   @override
@@ -42,6 +33,15 @@ class TaskLocalDataSource implements TaskDataSource {
       taskMap,
       where: 'taskId = ?',
       whereArgs: [taskMap['taskId']],
+    );
+  }
+
+  @override
+  Future<void> deleteTask(String id) async {
+    await databaseRepository.delete(
+      'Tasks',
+      where: 'taskId = ?',
+      whereArgs: [id],
     );
   }
 }

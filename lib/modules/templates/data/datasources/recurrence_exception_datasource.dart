@@ -5,6 +5,10 @@ abstract class RecurrenceExceptionDataSource {
 
   Future<RecurrenceException?> getRecurrenceExceptionById(String id);
 
+  Future<List<RecurrenceException>> getRecurrenceExceptionsForTaskTemplate(
+    String taskTemplateId,
+  );
+
   Future<void> insertRecurrenceException(
     RecurrenceException recurrenceException,
   );
@@ -14,8 +18,4 @@ abstract class RecurrenceExceptionDataSource {
   );
 
   Future<void> deleteRecurrenceException(String id);
-
-  Future<List<RecurrenceException>> getRecurrenceExceptionsByTaskTemplateId(
-    String taskTemplateId,
-  );
 }

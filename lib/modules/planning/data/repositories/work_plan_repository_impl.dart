@@ -8,18 +8,13 @@ class WorkPlanRepositoryImpl implements WorkPlanRepository {
   WorkPlanRepositoryImpl(this.dataSource);
 
   @override
-  Future<void> deleteWorkPlan(String id) {
-    return dataSource.deleteWorkPlan(id);
+  Future<List<WorkPlan>> getWorkPlans() {
+    return dataSource.getWorkPlans();
   }
 
   @override
   Future<WorkPlan?> getWorkPlanById(String id) {
     return dataSource.getWorkPlanById(id);
-  }
-
-  @override
-  Future<List<WorkPlan>> getWorkPlans() {
-    return dataSource.getWorkPlans();
   }
 
   @override
@@ -30,5 +25,10 @@ class WorkPlanRepositoryImpl implements WorkPlanRepository {
   @override
   Future<void> updateWorkPlan(WorkPlan workPlan) {
     return dataSource.updateWorkPlan(workPlan);
+  }
+
+  @override
+  Future<void> deleteWorkPlan(String id) {
+    return dataSource.deleteWorkPlan(id);
   }
 }

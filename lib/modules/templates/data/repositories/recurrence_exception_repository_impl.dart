@@ -9,8 +9,8 @@ class RecurrenceExceptionRepositoryImpl
   RecurrenceExceptionRepositoryImpl(this._dataSource);
 
   @override
-  Future<void> deleteRecurrenceException(String id) {
-    return _dataSource.deleteRecurrenceException(id);
+  Future<List<RecurrenceException>> getRecurrenceExceptions() {
+    return _dataSource.getRecurrenceExceptions();
   }
 
   @override
@@ -19,8 +19,10 @@ class RecurrenceExceptionRepositoryImpl
   }
 
   @override
-  Future<List<RecurrenceException>> getRecurrenceExceptions() {
-    return _dataSource.getRecurrenceExceptions();
+  Future<List<RecurrenceException>> getRecurrenceExceptionsByTaskTemplateId(
+    String taskTemplateId,
+  ) {
+    return _dataSource.getRecurrenceExceptionsForTaskTemplate(taskTemplateId);
   }
 
   @override
@@ -38,9 +40,7 @@ class RecurrenceExceptionRepositoryImpl
   }
 
   @override
-  Future<List<RecurrenceException>> getRecurrenceExceptionsByTaskTemplateId(
-    String taskTemplateId,
-  ) {
-    return _dataSource.getRecurrenceExceptionsByTaskTemplateId(taskTemplateId);
+  Future<void> deleteRecurrenceException(String id) {
+    return _dataSource.deleteRecurrenceException(id);
   }
 }

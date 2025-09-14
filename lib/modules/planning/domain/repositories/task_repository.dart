@@ -1,9 +1,9 @@
 import 'package:ucigenda/modules/planning/domain/entities/task.dart';
 
 abstract class TaskRepository {
-  Future<Task?> getTaskById(String id);
-
   Future<List<Task>> getTasks();
+
+  Future<Task?> getTaskById(String id);
 
   Future<void> insertTask(Task task);
 

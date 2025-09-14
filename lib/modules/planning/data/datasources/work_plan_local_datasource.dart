@@ -8,12 +8,9 @@ class WorkPlanLocalDataSource implements WorkPlanDataSource {
   WorkPlanLocalDataSource(this._databaseRepository);
 
   @override
-  Future<void> deleteWorkPlan(String id) async {
-    await _databaseRepository.delete(
-      'WorkPlans',
-      where: 'workPlanId = ?',
-      whereArgs: [id],
-    );
+  Future<List<WorkPlan>> getWorkPlans() async {
+    final maps = await _databaseRepository.query('WorkPlans');
+    return maps.map((map) => WorkPlan.fromMap(map)).toList();
   }
 
   @override
@@ -32,12 +29,6 @@ class WorkPlanLocalDataSource implements WorkPlanDataSource {
   }
 
   @override
-  Future<List<WorkPlan>> getWorkPlans() async {
-    final maps = await _databaseRepository.query('WorkPlans');
-    return maps.map((map) => WorkPlan.fromMap(map)).toList();
-  }
-
-  @override
   Future<void> insertWorkPlan(WorkPlan workPlan) async {
     await _databaseRepository.insert('WorkPlans', workPlan.toMap());
   }
@@ -49,6 +40,15 @@ class WorkPlanLocalDataSource implements WorkPlanDataSource {
       workPlan.toMap(),
       where: 'workPlanId = ?',
       whereArgs: [workPlan.workPlanId],
+    );
+  }
+
+  @override
+  Future<void> deleteWorkPlan(String id) async {
+    await _databaseRepository.delete(
+      'WorkPlans',
+      where: 'workPlanId = ?',
+      whereArgs: [id],
     );
   }
 }
