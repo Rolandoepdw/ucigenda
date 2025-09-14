@@ -75,7 +75,7 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
     - [x] Implementar caso de uso para eliminar una tarea (distinguir entre borrado lógico de `Task` concreta y creación de `RecurrenceException` para virtual).
     - [x] Implementar caso de uso para restaurar una `Task` con borrado lógico.
   - [ ] **Ciclo de Vida de `WorkPlan`:**
-    - [ ] Implementar caso de uso para crear un `WorkPlan` (genera `Tasks` desde `TaskTemplates` seleccionadas).
+    - [x] Implementar caso de uso para crear un `WorkPlan` (genera `Tasks` desde `TaskTemplates` seleccionadas).
     - [ ] Implementar caso de uso para cerrar/reabrir un `WorkPlan`.
     - [ ] Implementar caso de uso para eliminar un `WorkPlan` (borrado en cascada de `Tasks`).
     - [ ] Implementar cálculo de estadísticas de `WorkPlan`.

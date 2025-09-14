@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:ucigenda/core/utils/date_time_utils.dart';
+import 'package:ucigenda/core/utils/uuid_generator.dart';
+import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
 
 @immutable
 class Task extends Equatable {
@@ -119,6 +121,28 @@ class Task extends Equatable {
       wasAdded: map['wasAdded'] == 1,
       wasModified: map['wasModified'] == 1,
       wasDeleted: map['wasDeleted'] == 1,
+    );
+  }
+
+  factory Task.fromTemplate({
+    required TaskTemplate template,
+    required DateTime date,
+    required String workPlanId,
+    required UuidGenerator uuidGenerator,
+  }) {
+    return Task(
+      taskId: uuidGenerator.generateV4(),
+      taskTemplateId: template.taskTemplateId,
+      projectId: template.projectId,
+      workPlanId: workPlanId,
+      noteGroupId: template.noteGroupId,
+      title: template.title,
+      description: template.description,
+      date: date,
+      startTime: template.startTime,
+      endTime: template.endTime,
+      location: template.location,
+      color: template.color,
     );
   }
 

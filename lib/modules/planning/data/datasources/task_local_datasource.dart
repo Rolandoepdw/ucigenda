@@ -38,6 +38,15 @@ class TaskLocalDataSource implements TaskDataSource {
   }
 
   @override
+  Future<void> bulkInsertTasks(List<Map<String, dynamic>> taskMaps) async {
+    final batch = await databaseRepository.batch();
+    for (final taskMap in taskMaps) {
+      batch.insert('Tasks', taskMap);
+    }
+    await batch.commit(noResult: true);
+  }
+
+  @override
   Future<void> updateTask(Map<String, dynamic> taskMap) async {
     await databaseRepository.update(
       'Tasks',

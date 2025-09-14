@@ -9,6 +9,8 @@ abstract class TaskRepository {
 
   Future<void> insertTask(Task task);
 
+  Future<void> bulkInsertTasks(List<Task> tasks);
+
   Future<void> updateTask(Task task);
 
   Future<void> bulkUpdateTasks(List<Task> tasks);

@@ -7,6 +7,8 @@ abstract class TaskDataSource {
 
   Future<void> insertTask(Map<String, dynamic> taskMap);
 
+  Future<void> bulkInsertTasks(List<Map<String, dynamic>> taskMaps);
+
   Future<void> updateTask(Map<String, dynamic> taskMap);
 
   Future<void> bulkUpdateTasks(List<Map<String, dynamic>> taskMaps);

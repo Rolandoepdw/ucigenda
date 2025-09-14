@@ -41,4 +41,18 @@ class DateTimeUtils {
   static int? toMinutesSinceMidnight(TimeOfDay? timeOfDay) {
     return timeOfDay != null ? timeOfDay.hour * 60 + timeOfDay.minute : null;
   }
+
+  /// Returns the start and end DateTime for a given month and year string (YYYY-MM).
+  /// The start date will be the first day of the month at 00:00:00.000.
+  /// The end date will be the last day of the month at 23:59:59.999.
+  static (DateTime, DateTime) getMonthDateRange(String monthYear) {
+    final parts = monthYear.split('-');
+    final year = int.parse(parts[0]);
+    final month = int.parse(parts[1]);
+
+    final startDate = DateTime.utc(year, month, 1);
+    final endDate = DateTime.utc(year, month + 1, 0, 23, 59, 59, 999); // Last day of the month
+
+    return (startDate, endDate);
+  }
 }

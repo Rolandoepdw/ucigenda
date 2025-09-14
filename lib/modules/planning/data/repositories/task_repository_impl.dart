@@ -32,6 +32,12 @@ class TaskRepositoryImpl implements TaskRepository {
   }
 
   @override
+  Future<void> bulkInsertTasks(List<Task> tasks) async {
+    final taskMaps = tasks.map((t) => t.toMap()).toList();
+    await localDataSource.bulkInsertTasks(taskMaps);
+  }
+
+  @override
   Future<void> updateTask(Task task) async {
     await localDataSource.updateTask(task.toMap());
   }
