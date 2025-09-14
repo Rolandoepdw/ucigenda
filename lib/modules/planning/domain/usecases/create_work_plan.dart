@@ -41,7 +41,8 @@ class CreateWorkPlan {
       final rrule = RecurrenceRule.fromString(template.rrule!);
       final occurrences = rrule.getInstances(
         start: startDate,
-        after: startDate.subtract(const Duration(days: 1)), // Ensure start is inclusive
+        after: startDate.subtract(const Duration(days: 1)),
+        // Ensure start is inclusive
         before: endDate,
       );
 

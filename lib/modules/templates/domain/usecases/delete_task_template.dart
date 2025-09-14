@@ -3,6 +3,7 @@ import 'package:ucigenda/modules/templates/domain/repositories/task_template_rep
 
 class TemplateInUseException implements Exception {
   final String message;
+
   TemplateInUseException(this.message);
 }
 

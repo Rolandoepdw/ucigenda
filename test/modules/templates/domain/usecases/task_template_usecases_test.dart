@@ -36,40 +36,47 @@ void main() {
       });
 
       test(
-          'should delete a TaskTemplate when it is not used in any work plan', () async {
-        // Arrange
-        const tId = '1';
-        when(mockTaskRepository.hasTasksInWorkPlan(any))
-            .thenAnswer((_) async => false);
-        when(
-          mockTaskTemplateRepository.deleteTaskTemplate(any),
-        ).thenAnswer((_) async => Future.value(null));
+        'should delete a TaskTemplate when it is not used in any work plan',
+        () async {
+          // Arrange
+          const tId = '1';
+          when(
+            mockTaskRepository.hasTasksInWorkPlan(any),
+          ).thenAnswer((_) async => false);
+          when(
+            mockTaskTemplateRepository.deleteTaskTemplate(any),
+          ).thenAnswer((_) async => Future.value(null));
 
-        // Act
-        await usecase(tId);
+          // Act
+          await usecase(tId);
 
-        // Assert
-        verify(mockTaskRepository.hasTasksInWorkPlan(tId));
-        verify(mockTaskTemplateRepository.deleteTaskTemplate(tId));
-        verifyNoMoreInteractions(mockTaskRepository);
-        verifyNoMoreInteractions(mockTaskTemplateRepository);
-      });
+          // Assert
+          verify(mockTaskRepository.hasTasksInWorkPlan(tId));
+          verify(mockTaskTemplateRepository.deleteTaskTemplate(tId));
+          verifyNoMoreInteractions(mockTaskRepository);
+          verifyNoMoreInteractions(mockTaskTemplateRepository);
+        },
+      );
 
-      test('should throw TemplateInUseException when deleting a template in use', () async {
-         // Arrange
-        const tId = '1';
-        when(mockTaskRepository.hasTasksInWorkPlan(any))
-            .thenAnswer((_) async => true);
+      test(
+        'should throw TemplateInUseException when deleting a template in use',
+        () async {
+          // Arrange
+          const tId = '1';
+          when(
+            mockTaskRepository.hasTasksInWorkPlan(any),
+          ).thenAnswer((_) async => true);
 
-        // Act
-        final call = usecase(tId);
+          // Act
+          final call = usecase(tId);
 
-        // Assert
-        expect(() => call, throwsA(isA<TemplateInUseException>()));
-        verify(mockTaskRepository.hasTasksInWorkPlan(tId));
-        verifyNoMoreInteractions(mockTaskRepository);
-        verifyNoMoreInteractions(mockTaskTemplateRepository);
-      });
+          // Assert
+          expect(() => call, throwsA(isA<TemplateInUseException>()));
+          verify(mockTaskRepository.hasTasksInWorkPlan(tId));
+          verifyNoMoreInteractions(mockTaskRepository);
+          verifyNoMoreInteractions(mockTaskTemplateRepository);
+        },
+      );
     });
 
     //------------------------------------------------------------------ Get by ID

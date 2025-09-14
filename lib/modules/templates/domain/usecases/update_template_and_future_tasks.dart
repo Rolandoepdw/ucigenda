@@ -3,11 +3,7 @@ import 'package:ucigenda/modules/planning/domain/repositories/task_repository.da
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart';
 
-enum UpdateStrategy {
-  templateOnly,
-  protectChanges,
-  overwriteAll,
-}
+enum UpdateStrategy { templateOnly, protectChanges, overwriteAll }
 
 class UpdateTemplateAndFutureTasks {
   final TaskTemplateRepository _taskTemplateRepository;
@@ -27,7 +23,9 @@ class UpdateTemplateAndFutureTasks {
       return; // Done
     }
 
-    final futureTasks = await _taskRepository.getFutureTasksForTemplate(template.taskTemplateId);
+    final futureTasks = await _taskRepository.getFutureTasksForTemplate(
+      template.taskTemplateId,
+    );
 
     if (futureTasks.isEmpty) {
       return; // No tasks to update
@@ -37,7 +35,8 @@ class UpdateTemplateAndFutureTasks {
 
     if (strategy == UpdateStrategy.protectChanges) {
       tasksToUpdate = futureTasks.where((task) => !task.wasModified).toList();
-    } else { // OverwriteAll
+    } else {
+      // OverwriteAll
       tasksToUpdate = futureTasks;
     }
 

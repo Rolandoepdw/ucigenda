@@ -11,6 +11,8 @@ import 'package:ucigenda/modules/planning/data/repositories/work_plan_repository
 import 'package:ucigenda/modules/planning/domain/repositories/task_repository.dart';
 import 'package:ucigenda/modules/planning/domain/repositories/work_plan_repository.dart';
 import 'package:ucigenda/modules/planning/domain/services/task_generation_service.dart';
+import 'package:ucigenda/modules/planning/domain/usecases/create_work_plan.dart';
+import 'package:ucigenda/modules/planning/domain/usecases/get_work_plans.dart';
 import 'package:ucigenda/modules/templates/data/datasources/recurrence_exception_datasource.dart';
 import 'package:ucigenda/modules/templates/data/datasources/recurrence_exception_local_datasource.dart';
 import 'package:ucigenda/modules/templates/data/datasources/task_template_datasource.dart';
@@ -19,43 +21,61 @@ import 'package:ucigenda/modules/templates/data/repositories/recurrence_exceptio
 import 'package:ucigenda/modules/templates/data/repositories/task_template_repository_impl.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/recurrence_exception_repository.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart';
+import 'package:ucigenda/modules/templates/domain/usecases/get_task_template_by_id.dart';
+import 'package:ucigenda/modules/templates/domain/usecases/get_task_templates.dart';
+import 'package:ucigenda/modules/templates/domain/usecases/insert_task_template.dart';
+import 'package:ucigenda/modules/templates/domain/usecases/update_task_template.dart';
 
 final getIt = GetIt.instance;
 
 void setupServiceLocator() {
-  //----------------------------------------------------------------------- Core
+  //----------------------------------------------------------------------- CORE
   getIt
     ..registerLazySingleton<DatabaseRepository>(
       () => SQFLiteDatabaseRepository.instance,
     )
-    //-------------------------------------------------------------------- Utils
     ..registerLazySingleton<UuidGenerator>(() => UuidGenerator())
-    //------------------------------------------------------------ TaskTemplates
+    //-------------------------------------------------------- MODULE: TEMPLATES
+    // Data
     ..registerLazySingleton<TaskTemplateDataSource>(
       () => TaskTemplateLocalDataSource(getIt()),
     )
     ..registerLazySingleton<TaskTemplateRepository>(
       () => TaskTemplateRepositoryImpl(getIt()),
     )
-    //----------------------------------------------------- RecurrenceExceptions
     ..registerLazySingleton<RecurrenceExceptionDataSource>(
       () => RecurrenceExceptionLocalDataSource(getIt()),
     )
     ..registerLazySingleton<RecurrenceExceptionRepository>(
       () => RecurrenceExceptionRepositoryImpl(getIt()),
     )
-    //-------------------------------------------------------------------- Tasks
+    // Domain
+    ..registerLazySingleton<GetTaskTemplates>(() => GetTaskTemplates(getIt()))
+    ..registerLazySingleton<GetTaskTemplateById>(
+      () => GetTaskTemplateById(getIt()),
+    )
+    ..registerLazySingleton<InsertTaskTemplate>(
+      () => InsertTaskTemplate(getIt()),
+    )
+    ..registerLazySingleton<UpdateTaskTemplate>(
+      () => UpdateTaskTemplate(getIt()),
+    )
+    //--------------------------------------------------------- MODULE: PLANNING
+    // Data
     ..registerLazySingleton<TaskDataSource>(() => TaskLocalDataSource(getIt()))
     ..registerLazySingleton<TaskRepository>(() => TaskRepositoryImpl(getIt()))
-    //---------------------------------------------------------------- WorkPlans
     ..registerLazySingleton<WorkPlanDataSource>(
       () => WorkPlanLocalDataSource(getIt()),
     )
     ..registerLazySingleton<WorkPlanRepository>(
       () => WorkPlanRepositoryImpl(getIt()),
     )
-    //---------------------------------------------------------- Domain Services
+    // Domain
     ..registerLazySingleton<TaskGenerationService>(
       () => TaskGenerationService(getIt(), getIt(), getIt()),
+    )
+    ..registerLazySingleton<GetWorkPlans>(() => GetWorkPlans(getIt()))
+    ..registerLazySingleton<CreateWorkPlan>(
+      () => CreateWorkPlan(getIt(), getIt(), getIt()),
     );
 }

@@ -23,12 +23,24 @@ class TaskLocalDataSource implements TaskDataSource {
 
   @override
   Future<List<Map<String, dynamic>>> getFutureTasksForTemplate(
-      String templateId) async {
+    String templateId,
+  ) async {
     final today = DateTime.now().toIso8601String().split('T').first;
     return await databaseRepository.query(
       'Tasks',
       where: 'taskTemplateId = ? AND date > ? AND isCompleted = 0',
       whereArgs: [templateId, today],
+    );
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getTasksForWorkPlan(
+    String workPlanId,
+  ) async {
+    return await databaseRepository.query(
+      'Tasks',
+      where: 'workPlanId = ?',
+      whereArgs: [workPlanId],
     );
   }
 

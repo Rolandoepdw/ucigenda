@@ -3,7 +3,11 @@ abstract class TaskDataSource {
 
   Future<Map<String, dynamic>?> getTaskById(String id);
 
-  Future<List<Map<String, dynamic>>> getFutureTasksForTemplate(String templateId);
+  Future<List<Map<String, dynamic>>> getFutureTasksForTemplate(
+    String templateId,
+  );
+
+  Future<List<Map<String, dynamic>>> getTasksForWorkPlan(String workPlanId);
 
   Future<void> insertTask(Map<String, dynamic> taskMap);
 

@@ -2,10 +2,7 @@ import 'package:ucigenda/modules/planning/domain/repositories/task_repository.da
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart';
 
-enum ArchiveStrategy {
-  archiveOnly,
-  cleanFuture,
-}
+enum ArchiveStrategy { archiveOnly, cleanFuture }
 
 class ArchiveTaskTemplate {
   final TaskTemplateRepository _taskTemplateRepository;
@@ -24,7 +21,9 @@ class ArchiveTaskTemplate {
 
     // 2. If archiving, handle future tasks based on strategy
     if (isArchiving && strategy == ArchiveStrategy.cleanFuture) {
-      await _taskRepository.deleteUnmodifiedFutureTasksForTemplate(template.taskTemplateId);
+      await _taskRepository.deleteUnmodifiedFutureTasksForTemplate(
+        template.taskTemplateId,
+      );
     }
   }
 }

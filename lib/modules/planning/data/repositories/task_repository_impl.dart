@@ -1,6 +1,5 @@
 import 'package:ucigenda/modules/planning/data/datasources/task_datasource.dart';
 import 'package:ucigenda/modules/planning/domain/entities/task.dart';
-
 import 'package:ucigenda/modules/planning/domain/repositories/task_repository.dart';
 
 class TaskRepositoryImpl implements TaskRepository {
@@ -22,7 +21,15 @@ class TaskRepositoryImpl implements TaskRepository {
 
   @override
   Future<List<Task>> getFutureTasksForTemplate(String templateId) async {
-    final taskMaps = await localDataSource.getFutureTasksForTemplate(templateId);
+    final taskMaps = await localDataSource.getFutureTasksForTemplate(
+      templateId,
+    );
+    return taskMaps.map((map) => Task.fromMap(map)).toList();
+  }
+
+  @override
+  Future<List<Task>> getTasksForWorkPlan(String workPlanId) async {
+    final taskMaps = await localDataSource.getTasksForWorkPlan(workPlanId);
     return taskMaps.map((map) => Task.fromMap(map)).toList();
   }
 

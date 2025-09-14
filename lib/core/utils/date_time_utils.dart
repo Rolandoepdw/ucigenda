@@ -51,7 +51,15 @@ class DateTimeUtils {
     final month = int.parse(parts[1]);
 
     final startDate = DateTime.utc(year, month, 1);
-    final endDate = DateTime.utc(year, month + 1, 0, 23, 59, 59, 999); // Last day of the month
+    final endDate = DateTime.utc(
+      year,
+      month + 1,
+      0,
+      23,
+      59,
+      59,
+      999,
+    ); // Last day of the month
 
     return (startDate, endDate);
   }

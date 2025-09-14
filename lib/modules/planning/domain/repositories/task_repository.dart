@@ -7,6 +7,8 @@ abstract class TaskRepository {
 
   Future<List<Task>> getFutureTasksForTemplate(String templateId);
 
+  Future<List<Task>> getTasksForWorkPlan(String workPlanId);
+
   Future<void> insertTask(Task task);
 
   Future<void> bulkInsertTasks(List<Task> tasks);

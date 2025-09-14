@@ -1,11 +1,11 @@
 import 'package:ucigenda/modules/planning/domain/repositories/work_plan_repository.dart';
 
 class DeleteWorkPlan {
-  final WorkPlanRepository repository;
+  final WorkPlanRepository _repository;
 
-  DeleteWorkPlan(this.repository);
+  DeleteWorkPlan(this._repository);
 
-  Future<void> call(String id) {
-    return repository.deleteWorkPlan(id);
+  Future<void> call(String workPlanId) async {
+    await _repository.deleteWorkPlan(workPlanId);
   }
 }
