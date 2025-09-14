@@ -69,11 +69,11 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
     - [x] Implementar caso de uso para el cambio de `rrule` (Estrategias: "Resetear Futuro", "Preservar Cambios").
     - [x] Implementar caso de uso para archivar/desarchivar una plantilla (Estrategias: "Archivar y Limpiar", "Solo Archivar").
     - [x] Implementar caso de uso para eliminar una plantilla (con validación de `WorkPlan`).
-  - [ ] **Ciclo de Vida de `Task`:**
-    - [ ] Implementar caso de uso para modificar una tarea virtual (la convierte en concreta con `wasModified = true`).
-    - [ ] Implementar caso de uso para completar/descompletar una tarea virtual (la convierte en concreta).
-    - [ ] Implementar caso de uso para eliminar una tarea (distinguir entre borrado lógico de `Task` concreta y creación de `RecurrenceException` para virtual).
-    - [ ] Implementar caso de uso para restaurar una `Task` con borrado lógico.
+  - [x] **Ciclo de Vida de `Task`:**
+    - [x] Implementar caso de uso para modificar una tarea virtual (la convierte en concreta con `wasModified = true`).
+    - [x] Implementar caso de uso para completar una tarea virtual (la convierte en concreta).
+    - [x] Implementar caso de uso para eliminar una tarea (distinguir entre borrado lógico de `Task` concreta y creación de `RecurrenceException` para virtual).
+    - [x] Implementar caso de uso para restaurar una `Task` con borrado lógico.
   - [ ] **Ciclo de Vida de `WorkPlan`:**
     - [ ] Implementar caso de uso para crear un `WorkPlan` (genera `Tasks` desde `TaskTemplates` seleccionadas).
     - [ ] Implementar caso de uso para cerrar/reabrir un `WorkPlan`.
