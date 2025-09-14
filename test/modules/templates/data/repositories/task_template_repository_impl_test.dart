@@ -16,7 +16,10 @@ void main() {
   late TaskTemplateRepository repository;
   late Database db;
 
-  final testProject = {'projectId': 'dummy_project_id', 'name': 'Dummy Project'};
+  final testProject = {
+    'projectId': 'dummy_project_id',
+    'name': 'Dummy Project',
+  };
   final testTaskTemplate = TaskTemplate(
     taskTemplateId: 'test_id',
     projectId: 'dummy_project_id',
@@ -33,8 +36,11 @@ void main() {
     repository = getIt<TaskTemplateRepository>();
     final dbRepo = getIt<DatabaseRepository>();
     db = await dbRepo.database;
-    await db.insert('Projects', testProject,
-        conflictAlgorithm: ConflictAlgorithm.replace);
+    await db.insert(
+      'Projects',
+      testProject,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
   });
 
   tearDown(() async {
@@ -47,7 +53,9 @@ void main() {
     test('insertTaskTemplate and getTaskTemplateById', () async {
       await repository.insertTaskTemplate(testTaskTemplate);
 
-      final result = await repository.getTaskTemplateById(testTaskTemplate.taskTemplateId);
+      final result = await repository.getTaskTemplateById(
+        testTaskTemplate.taskTemplateId,
+      );
 
       expect(result, isNotNull);
       expect(result!.taskTemplateId, testTaskTemplate.taskTemplateId);
@@ -55,7 +63,9 @@ void main() {
     });
 
     test('getTaskTemplates', () async {
-      final taskTemplate2 = testTaskTemplate.copyWith(taskTemplateId: 'test_id_2');
+      final taskTemplate2 = testTaskTemplate.copyWith(
+        taskTemplateId: 'test_id_2',
+      );
 
       await repository.insertTaskTemplate(testTaskTemplate);
       await repository.insertTaskTemplate(taskTemplate2);
@@ -69,11 +79,15 @@ void main() {
     test('updateTaskTemplate', () async {
       await repository.insertTaskTemplate(testTaskTemplate);
 
-      final updatedTaskTemplate = testTaskTemplate.copyWith(title: 'Updated Title');
+      final updatedTaskTemplate = testTaskTemplate.copyWith(
+        title: 'Updated Title',
+      );
 
       await repository.updateTaskTemplate(updatedTaskTemplate);
 
-      final result = await repository.getTaskTemplateById(testTaskTemplate.taskTemplateId);
+      final result = await repository.getTaskTemplateById(
+        testTaskTemplate.taskTemplateId,
+      );
 
       expect(result, isNotNull);
       expect(result!.title, 'Updated Title');
@@ -84,7 +98,9 @@ void main() {
 
       await repository.deleteTaskTemplate(testTaskTemplate.taskTemplateId);
 
-      final result = await repository.getTaskTemplateById(testTaskTemplate.taskTemplateId);
+      final result = await repository.getTaskTemplateById(
+        testTaskTemplate.taskTemplateId,
+      );
 
       expect(result, isNull);
     });

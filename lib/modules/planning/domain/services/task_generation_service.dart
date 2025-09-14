@@ -26,8 +26,12 @@ class TaskGenerationService {
     final Map<DateTime, Task> concreteTasks = {};
     for (var task in concreteTasksList) {
       if (task.taskTemplateId == taskTemplate.taskTemplateId &&
-          task.date.toUtc().isAfter(startDate.toUtc().subtract(const Duration(days: 1))) &&
-          task.date.toUtc().isBefore(endDate.toUtc().add(const Duration(days: 1)))) {
+          task.date.toUtc().isAfter(
+            startDate.toUtc().subtract(const Duration(days: 1)),
+          ) &&
+          task.date.toUtc().isBefore(
+            endDate.toUtc().add(const Duration(days: 1)),
+          )) {
         concreteTasks[DateTime(
               task.date.year,
               task.date.month,

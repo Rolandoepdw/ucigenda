@@ -31,7 +31,7 @@ void main() {
   });
 
   group('TaskGenerationService', () {
-        final tTaskTemplate = TaskTemplate(
+    final tTaskTemplate = TaskTemplate(
       taskTemplateId: 'template1',
       noteGroupId: 'noteGroup1',
       title: 'Daily Task',
@@ -42,7 +42,7 @@ void main() {
       color: Color(Colors.green.toARGB32()),
     );
 
-        final tConcreteTask = Task(
+    final tConcreteTask = Task(
       taskId: 'task1',
       taskTemplateId: 'template1',
       noteGroupId: 'noteGroup1',
@@ -83,10 +83,7 @@ void main() {
         // Assert
         // Expected: 4 tasks. 3 virtual (Jan 1, 4, 5) + 1 concrete (Jan 2).
         // The recurrence on Jan 3 is cancelled by the exception.
-        expect(
-          result.length,
-          4,
-        );
+        expect(result.length, 4);
 
         // Check concrete task is present
         expect(
@@ -174,16 +171,16 @@ void main() {
       'should return empty list if no rrule and no concrete tasks',
       () async {
         // Arrange
-              final tTaskTemplateNoRrule = TaskTemplate(
-        taskTemplateId: 'template2',
-        noteGroupId: 'noteGroup2',
-        title: 'One-time Task',
-        date: DateTime(2025, 1, 1),
-        rrule: null,
-        isScheduled: true,
-        isActive: true,
-        color: Color(Colors.purple.toARGB32()),
-      );
+        final tTaskTemplateNoRrule = TaskTemplate(
+          taskTemplateId: 'template2',
+          noteGroupId: 'noteGroup2',
+          title: 'One-time Task',
+          date: DateTime(2025, 1, 1),
+          rrule: null,
+          isScheduled: true,
+          isActive: true,
+          color: Color(Colors.purple.toARGB32()),
+        );
         when(mockTaskRepository.getTasks()).thenAnswer((_) async => []);
         when(
           mockRecurrenceExceptionRepository.getRecurrenceExceptions(),
@@ -269,10 +266,7 @@ void main() {
       // Assert
       // Expected: 5 tasks. 3 virtual (Jan 1, 4, 5) + 2 concrete (Jan 2, 3).
       // The concrete task on Jan 3 overrides the recurrence exception for that same date.
-      expect(
-        result.length,
-        5,
-      );
+      expect(result.length, 5);
 
       // Check concrete tasks are present
       expect(result.any((task) => task.taskId == tConcreteTask.taskId), isTrue);
