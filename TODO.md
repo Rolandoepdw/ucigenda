@@ -78,4 +78,69 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
     - [x] Implementar caso de uso para crear un `WorkPlan` (genera `Tasks` desde `TaskTemplates` seleccionadas).
     - [x] Implementar caso de uso para cerrar/reabrir un `WorkPlan`.
     - [x] Implementar caso de uso para eliminar un `WorkPlan` (borrado en cascada de `Tasks`).
-    - [x] Implementar cálculo de estadísticas de `WorkPlan`.
+        - [x] Implementar cálculo de estadísticas de `WorkPlan`.
+
+---
+
+### FASE 2: MÓDULO DE CALENDARIO (MVP FUNCIONAL)
+
+- [ ] **Objetivo: Construir la interfaz visual principal, haciendo la aplicación funcional y usable por primera vez.**
+
+- [x] **Fase de Diseño: Kit de UI Fundacional**
+  - [x] **1. Definición de Tokens de Diseño:**
+    - [x] Crear `app_colors.dart`: Definir la paleta de colores base de la aplicación como constantes estáticas (ej: `uciBlue`, `neutralGray`).
+    - [x] Crear `app_dimensions.dart`: Centralizar todas las constantes de tamaño (padding, radius, márgenes, grosor de bordes).
+    - [x] Crear `app_typography.dart`: Definir las familias de fuentes y pesos a utilizar.
+  - [x] **2. Construcción del Tema Principal (`app_theme.dart`):**
+    - [x] Crear `light_theme.dart` y `dark_theme.dart` para definir los `ThemeData` de cada modo.
+    - [x] En cada tema, construir el `ColorScheme` a partir de los colores base de `app_colors.dart`.
+    - [x] En cada tema, construir el `TextTheme` completo, asignando fuentes y tamaños para toda la escala tipográfica (display, headline, title, body, label).
+    - [x] En cada tema, configurar los sub-temas de widgets principales (`AppBarTheme`, `CardTheme`, `ElevatedButtonTheme`, `InputDecorationTheme`, etc.) para que consuman los colores del `ColorScheme`.
+  - [x] **3. Creación de Extensiones de Tema Personalizadas:**
+    - [x] Crear `app_decorations.dart`: Definir una `ThemeExtension` para decoraciones personalizadas (contenedores, bordes, sombras) que se adapte a los modos light/dark.
+    - [x] Crear `app_gradients.dart`: Definir una `ThemeExtension` para los gradientes utilizados en la app.
+  - [x] **4. Integración y Limpieza:**
+    - [x] Aplicar los nuevos `ThemeData` en `ucigenda_app.dart`.
+    - [x] Eliminar los archivos obsoletos: `colors.dart`, `text_styles.dart`, `decoration.dart`, `inputs_decoration.dart`, `constants.dart`.
+    - [x] Crear un widget de ejemplo o una pantalla de "showcase" para visualizar todos los componentes del Kit de UI (colores, textos, botones, cards) y verificar que el cambio de tema (light/dark) funciona correctamente.
+
+- [ ] **UI para `TaskTemplate`:**
+  - [ ] Crear la pantalla `TaskTemplateListPage` (listar, buscar, filtrar).
+  - [ ] Crear el `Bloc`/`Cubit` para `TaskTemplateListPage` (usando `GetTaskTemplates`).
+  - [ ] Registrar el `TaskTemplateListCubit` en `service_locator`.
+  - [ ] Crear la pantalla `TaskTemplateFormPage` (crear/editar).
+  - [ ] Crear el `Bloc`/`Cubit` para `TaskTemplateFormPage` (usando `InsertTaskTemplate`, `UpdateTaskTemplate`).
+  - [ ] Registrar el `TaskTemplateFormCubit` en `service_locator`.
+  - [ ] Implementar la integración de los casos de uso avanzados:
+    - [ ] Diálogo de "Sincronización Inteligente" (`UpdateTemplateAndFutureTasks`).
+    - [ ] Diálogo de "Cambio de RRule" (`UpdateRecurrenceRule`).
+    - [ ] Diálogo de "Archivar/Desarchivar" (`ArchiveTaskTemplate`).
+    - [ ] Diálogo de "Eliminar con Validación" (`DeleteTaskTemplate`).
+
+- [ ] **UI para `WorkPlan`:**
+  - [ ] Crear la pantalla `WorkPlanListPage` (listar planes activos/cerrados, ver estadísticas).
+  - [ ] Crear el `Bloc`/`Cubit` para `WorkPlanListPage` (usando `GetWorkPlans`, `GetWorkPlanStats`).
+  - [ ] Registrar el `WorkPlanListCubit` en `service_locator`.
+  - [ ] Crear la pantalla `WorkPlanCreationPage` (selección de mes y plantillas).
+  - [ ] Crear el `Bloc`/`Cubit` para `WorkPlanCreationPage` (usando `CreateWorkPlan`).
+  - [ ] Registrar el `WorkPlanCreationCubit` en `service_locator`.
+  - [ ] Implementar la integración de los casos de uso avanzados:
+    - [ ] Diálogo de "Cerrar/Reabrir Plan" (`ManageWorkPlanStatus`).
+    - [ ] Diálogo de "Eliminar Plan" (`DeleteWorkPlan`).
+
+- [ ] **UI para `Task`:**
+  - [ ] **Gestión Básica de Tareas (Ad-Hoc):**
+    - [ ] Crear la pantalla `TaskFormPage` (crear/editar tarea ad-hoc).
+    - [ ] Crear el `Bloc`/`Cubit` para `TaskFormPage` (usando `InsertTask`, `UpdateTask`).
+    - [ ] Registrar el `TaskFormCubit` en `service_locator`.
+    - [ ] Crear la pantalla `TaskListPage` (listar y filtrar las tareas).
+    - [ ] Implementar la integración de los casos de uso: `DeleteTaskOrCreateException`, `RestoreTask`.
+  - [ ] **Integración con Calendario:**
+    - [ ] Crear la pantalla `CalendarPage` (vista de calendario principal).
+    - [ ] Crear el `Bloc`/`Cubit` para `CalendarPage` (usando `TaskGenerationService` para mostrar tareas).
+    - [ ] Registrar el `CalendarPageCubit` en `service_locator`.
+    - [ ] Implementar la visualización de tareas en el calendario (virtuales, concretas).
+    - [ ] Implementar la funcionalidad de "Arrastrar y Soltar" (`Drag & Drop`) para tareas en el calendario (requiere lógica de `RecurrenceException` y `Task` concreta).
+    - [ ] Crear la pantalla `TaskDetailPage` (ver/editar tarea individual).
+    - [ ] Crear el `Bloc`/`Cubit` para `TaskDetailPage` (usando `ModifyVirtualTask`, `CompleteVirtualTask`, `DeleteTaskOrCreateException`, `RestoreTask`).
+    - [ ] Registrar el `TaskDetailPageCubit` en `service_locator`.

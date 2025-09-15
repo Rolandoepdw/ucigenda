@@ -140,4 +140,9 @@ class SQFLiteDatabaseRepository implements DatabaseRepository {
     _database = null;
     db.close();
   }
+
+  @override
+  Future<void> init() async {
+    await database; // Accessing the getter will initialize the database
+  }
 }

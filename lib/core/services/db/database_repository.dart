@@ -52,4 +52,6 @@ abstract class DatabaseRepository {
 
   /// Closes the database connection.
   Future<void> close();
+
+  Future<void> init();
 }
