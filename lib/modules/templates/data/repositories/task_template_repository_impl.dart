@@ -1,5 +1,7 @@
 import 'package:ucigenda/modules/templates/data/datasources/task_template_datasource.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
+import 'package:ucigenda/modules/templates/domain/entities/task_template_filter_criteria.dart';
+import 'package:ucigenda/modules/templates/domain/entities/task_template_sort_criteria.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart';
 
 class TaskTemplateRepositoryImpl implements TaskTemplateRepository {
@@ -18,8 +20,11 @@ class TaskTemplateRepositoryImpl implements TaskTemplateRepository {
   }
 
   @override
-  Future<List<TaskTemplate>> getTaskTemplates() {
-    return _dataSource.getTaskTemplates();
+  Future<List<TaskTemplate>> getTaskTemplates({
+    TaskTemplateFilterCriteria? criteria,
+    TaskTemplateSortCriteria? sortCriteria,
+  }) {
+    return _dataSource.getTaskTemplates(criteria: criteria, sortCriteria: sortCriteria);
   }
 
   @override

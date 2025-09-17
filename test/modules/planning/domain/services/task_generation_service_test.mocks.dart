@@ -64,9 +64,26 @@ class MockTaskRepository extends _i1.Mock implements _i2.TaskRepository {
           as _i3.Future<List<_i4.Task>>);
 
   @override
+  _i3.Future<List<_i4.Task>> getTasksForWorkPlan(String? workPlanId) =>
+      (super.noSuchMethod(
+            Invocation.method(#getTasksForWorkPlan, [workPlanId]),
+            returnValue: _i3.Future<List<_i4.Task>>.value(<_i4.Task>[]),
+          )
+          as _i3.Future<List<_i4.Task>>);
+
+  @override
   _i3.Future<void> insertTask(_i4.Task? task) =>
       (super.noSuchMethod(
             Invocation.method(#insertTask, [task]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
+  _i3.Future<void> bulkInsertTasks(List<_i4.Task>? tasks) =>
+      (super.noSuchMethod(
+            Invocation.method(#bulkInsertTasks, [tasks]),
             returnValue: _i3.Future<void>.value(),
             returnValueForMissingStub: _i3.Future<void>.value(),
           )

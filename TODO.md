@@ -105,9 +105,9 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
     - [x] Crear un widget de ejemplo o una pantalla de "showcase" para visualizar todos los componentes del Kit de UI (colores, textos, botones, cards) y verificar que el cambio de tema (light/dark) funciona correctamente.
 
 - [ ] **UI para `TaskTemplate`:**
-  - [ ] Crear la pantalla `TaskTemplateListPage` (listar, buscar, filtrar).
-  - [ ] Crear el `Bloc`/`Cubit` para `TaskTemplateListPage` (usando `GetTaskTemplates`).
-  - [ ] Registrar el `TaskTemplateListCubit` en `service_locator`.
+  - [x] Crear la pantalla `TaskTemplateListPage` (listar, buscar, filtrar y ordenar).
+  - [x] Crear el `Bloc`/`Cubit` para `TaskTemplateListPage` (usando `GetTaskTemplates`).
+  - [x] Registrar el `TaskTemplateListCubit` en `service_locator`.
   - [ ] Crear la pantalla `TaskTemplateFormPage` (crear/editar).
   - [ ] Crear el `Bloc`/`Cubit` para `TaskTemplateFormPage` (usando `InsertTaskTemplate`, `UpdateTaskTemplate`).
   - [ ] Registrar el `TaskTemplateFormCubit` en `service_locator`.

@@ -1,7 +1,12 @@
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
+import 'package:ucigenda/modules/templates/domain/entities/task_template_filter_criteria.dart';
+import 'package:ucigenda/modules/templates/domain/entities/task_template_sort_criteria.dart';
 
 abstract class TaskTemplateRepository {
-  Future<List<TaskTemplate>> getTaskTemplates();
+  Future<List<TaskTemplate>> getTaskTemplates({
+    TaskTemplateFilterCriteria? criteria,
+    TaskTemplateSortCriteria? sortCriteria,
+  });
 
   Future<TaskTemplate?> getTaskTemplateById(String id);
 

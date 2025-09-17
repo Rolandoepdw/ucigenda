@@ -6,11 +6,15 @@
 import 'dart:async' as _i3;
 
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:ucigenda/modules/planning/domain/entities/task.dart' as _i6;
+import 'package:ucigenda/modules/planning/domain/entities/task.dart' as _i8;
 import 'package:ucigenda/modules/planning/domain/repositories/task_repository.dart'
-    as _i5;
+    as _i7;
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart'
     as _i4;
+import 'package:ucigenda/modules/templates/domain/entities/task_template_filter_criteria.dart'
+    as _i5;
+import 'package:ucigenda/modules/templates/domain/entities/task_template_sort_criteria.dart'
+    as _i6;
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart'
     as _i2;
 
@@ -39,9 +43,15 @@ class MockTaskTemplateRepository extends _i1.Mock
   }
 
   @override
-  _i3.Future<List<_i4.TaskTemplate>> getTaskTemplates() =>
+  _i3.Future<List<_i4.TaskTemplate>> getTaskTemplates({
+    _i5.TaskTemplateFilterCriteria? criteria,
+    _i6.TaskTemplateSortCriteria? sortCriteria,
+  }) =>
       (super.noSuchMethod(
-            Invocation.method(#getTaskTemplates, []),
+            Invocation.method(#getTaskTemplates, [], {
+              #criteria: criteria,
+              #sortCriteria: sortCriteria,
+            }),
             returnValue: _i3.Future<List<_i4.TaskTemplate>>.value(
               <_i4.TaskTemplate>[],
             ),
@@ -87,37 +97,45 @@ class MockTaskTemplateRepository extends _i1.Mock
 /// A class which mocks [TaskRepository].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockTaskRepository extends _i1.Mock implements _i5.TaskRepository {
+class MockTaskRepository extends _i1.Mock implements _i7.TaskRepository {
   MockTaskRepository() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i3.Future<List<_i6.Task>> getTasks() =>
+  _i3.Future<List<_i8.Task>> getTasks() =>
       (super.noSuchMethod(
             Invocation.method(#getTasks, []),
-            returnValue: _i3.Future<List<_i6.Task>>.value(<_i6.Task>[]),
+            returnValue: _i3.Future<List<_i8.Task>>.value(<_i8.Task>[]),
           )
-          as _i3.Future<List<_i6.Task>>);
+          as _i3.Future<List<_i8.Task>>);
 
   @override
-  _i3.Future<_i6.Task?> getTaskById(String? id) =>
+  _i3.Future<_i8.Task?> getTaskById(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#getTaskById, [id]),
-            returnValue: _i3.Future<_i6.Task?>.value(),
+            returnValue: _i3.Future<_i8.Task?>.value(),
           )
-          as _i3.Future<_i6.Task?>);
+          as _i3.Future<_i8.Task?>);
 
   @override
-  _i3.Future<List<_i6.Task>> getFutureTasksForTemplate(String? templateId) =>
+  _i3.Future<List<_i8.Task>> getFutureTasksForTemplate(String? templateId) =>
       (super.noSuchMethod(
             Invocation.method(#getFutureTasksForTemplate, [templateId]),
-            returnValue: _i3.Future<List<_i6.Task>>.value(<_i6.Task>[]),
+            returnValue: _i3.Future<List<_i8.Task>>.value(<_i8.Task>[]),
           )
-          as _i3.Future<List<_i6.Task>>);
+          as _i3.Future<List<_i8.Task>>);
 
   @override
-  _i3.Future<void> insertTask(_i6.Task? task) =>
+  _i3.Future<List<_i8.Task>> getTasksForWorkPlan(String? workPlanId) =>
+      (super.noSuchMethod(
+            Invocation.method(#getTasksForWorkPlan, [workPlanId]),
+            returnValue: _i3.Future<List<_i8.Task>>.value(<_i8.Task>[]),
+          )
+          as _i3.Future<List<_i8.Task>>);
+
+  @override
+  _i3.Future<void> insertTask(_i8.Task? task) =>
       (super.noSuchMethod(
             Invocation.method(#insertTask, [task]),
             returnValue: _i3.Future<void>.value(),
@@ -126,7 +144,16 @@ class MockTaskRepository extends _i1.Mock implements _i5.TaskRepository {
           as _i3.Future<void>);
 
   @override
-  _i3.Future<void> updateTask(_i6.Task? task) =>
+  _i3.Future<void> bulkInsertTasks(List<_i8.Task>? tasks) =>
+      (super.noSuchMethod(
+            Invocation.method(#bulkInsertTasks, [tasks]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
+  _i3.Future<void> updateTask(_i8.Task? task) =>
       (super.noSuchMethod(
             Invocation.method(#updateTask, [task]),
             returnValue: _i3.Future<void>.value(),
@@ -135,7 +162,7 @@ class MockTaskRepository extends _i1.Mock implements _i5.TaskRepository {
           as _i3.Future<void>);
 
   @override
-  _i3.Future<void> bulkUpdateTasks(List<_i6.Task>? tasks) =>
+  _i3.Future<void> bulkUpdateTasks(List<_i8.Task>? tasks) =>
       (super.noSuchMethod(
             Invocation.method(#bulkUpdateTasks, [tasks]),
             returnValue: _i3.Future<void>.value(),
