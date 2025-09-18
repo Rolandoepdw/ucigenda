@@ -6,10 +6,7 @@ enum TaskTemplateSortBy {
   // Add other sortable fields here as needed
 }
 
-enum SortDirection {
-  asc,
-  desc,
-}
+enum SortDirection { asc, desc }
 
 class TaskTemplateSortCriteria extends Equatable {
   final TaskTemplateSortBy sortBy;

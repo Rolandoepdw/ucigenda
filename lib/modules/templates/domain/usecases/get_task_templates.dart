@@ -12,6 +12,9 @@ class GetTaskTemplates {
     TaskTemplateFilterCriteria? criteria,
     TaskTemplateSortCriteria? sortCriteria,
   }) {
-    return repository.getTaskTemplates(criteria: criteria, sortCriteria: sortCriteria);
+    return repository.getTaskTemplates(
+      criteria: criteria,
+      sortCriteria: sortCriteria,
+    );
   }
 }

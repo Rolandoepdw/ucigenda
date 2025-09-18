@@ -29,7 +29,7 @@ void main() {
     deleteWorkPlan = DeleteWorkPlan(mockWorkPlanRepository);
   });
 
-  final tWorkPlan = WorkPlan(
+  const tWorkPlan = WorkPlan(
     workPlanId: 'wp-1',
     monthYear: '2025-09',
     status: WorkPlanStatus.active,

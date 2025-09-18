@@ -35,7 +35,7 @@ void main() {
       taskTemplateId: 'template1',
       noteGroupId: 'noteGroup1',
       title: 'Daily Task',
-      date: DateTime(2025, 1, 1),
+      date: DateTime(2025),
       rrule: 'RRULE:FREQ=DAILY;COUNT=5',
       isScheduled: true,
       isActive: true,
@@ -70,7 +70,7 @@ void main() {
         ).thenAnswer((_) async => [tRecurrenceException]);
         when(mockUuidGenerator.generateV4()).thenReturn('new_uuid');
 
-        final startDate = DateTime(2025, 1, 1);
+        final startDate = DateTime(2025);
         final endDate = DateTime(2025, 1, 5);
 
         // Act
@@ -94,8 +94,7 @@ void main() {
         // Check virtual tasks are present and correctly generated
         expect(
           result.any(
-            (task) =>
-                task.date == DateTime(2025, 1, 1) && task.taskId == 'new_uuid',
+            (task) => task.date == DateTime(2025) && task.taskId == 'new_uuid',
           ),
           isTrue,
         );
@@ -143,7 +142,7 @@ void main() {
         ).thenAnswer((_) async => []);
         when(mockUuidGenerator.generateV4()).thenReturn('new_uuid');
 
-        final startDate = DateTime(2025, 1, 1);
+        final startDate = DateTime(2025);
         final endDate = DateTime(2025, 1, 5);
 
         // Act
@@ -175,8 +174,7 @@ void main() {
           taskTemplateId: 'template2',
           noteGroupId: 'noteGroup2',
           title: 'One-time Task',
-          date: DateTime(2025, 1, 1),
-          rrule: null,
+          date: DateTime(2025),
           isScheduled: true,
           isActive: true,
           color: Color(Colors.purple.toARGB32()),
@@ -186,7 +184,7 @@ void main() {
           mockRecurrenceExceptionRepository.getRecurrenceExceptions(),
         ).thenAnswer((_) async => []);
 
-        final startDate = DateTime(2025, 1, 1);
+        final startDate = DateTime(2025);
         final endDate = DateTime(2025, 1, 5);
 
         // Act
@@ -228,7 +226,7 @@ void main() {
 
       // Assert
       expect(result.length, 3); // Occurrences for Jan 2, 3, 4
-      expect(result.any((task) => task.date == DateTime(2025, 1, 1)), isFalse);
+      expect(result.any((task) => task.date == DateTime(2025)), isFalse);
       expect(result.any((task) => task.date == DateTime(2025, 1, 2)), isTrue);
       expect(result.any((task) => task.date == DateTime(2025, 1, 3)), isTrue);
       expect(result.any((task) => task.date == DateTime(2025, 1, 4)), isTrue);
@@ -253,7 +251,7 @@ void main() {
       ).thenAnswer((_) async => [tRecurrenceException]);
       when(mockUuidGenerator.generateV4()).thenReturn('new_uuid');
 
-      final startDate = DateTime(2025, 1, 1);
+      final startDate = DateTime(2025);
       final endDate = DateTime(2025, 1, 5);
 
       // Act
@@ -278,8 +276,7 @@ void main() {
       // Check virtual tasks are present
       expect(
         result.any(
-          (task) =>
-              task.date == DateTime(2025, 1, 1) && task.taskId == 'new_uuid',
+          (task) => task.date == DateTime(2025) && task.taskId == 'new_uuid',
         ),
         isTrue,
       );

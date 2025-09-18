@@ -28,7 +28,7 @@ void main() {
     date: DateTime.now(),
     isScheduled: true,
     isActive: true,
-    color: Color(Colors.red.value),
+    color: Color(Colors.red.toARGB32()),
   );
 
   setUp(() async {

@@ -50,7 +50,7 @@ class DateTimeUtils {
     final year = int.parse(parts[0]);
     final month = int.parse(parts[1]);
 
-    final startDate = DateTime.utc(year, month, 1);
+    final startDate = DateTime.utc(year, month);
     final endDate = DateTime.utc(
       year,
       month + 1,

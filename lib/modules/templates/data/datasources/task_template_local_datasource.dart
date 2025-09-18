@@ -15,9 +15,6 @@ class TaskTemplateLocalDataSource implements TaskTemplateDataSource {
     TaskTemplateFilterCriteria? criteria,
     TaskTemplateSortCriteria? sortCriteria,
   }) async {
-    print(
-      'DataSource: getTaskTemplates with criteria: ${criteria.toString()}, sortCriteria: ${sortCriteria.toString()}',
-    ); // Debug print
     final List<String> whereClauses = [];
     final List<dynamic> whereArgs = [];
 
@@ -35,7 +32,7 @@ class TaskTemplateLocalDataSource implements TaskTemplateDataSource {
 
     if (criteria?.projectId != null && criteria!.projectId!.isNotEmpty) {
       whereClauses.add('projectId = ?');
-      whereArgs.add(criteria!.projectId);
+      whereArgs.add(criteria.projectId);
     }
 
     if (criteria?.startDate != null) {
@@ -82,11 +79,6 @@ class TaskTemplateLocalDataSource implements TaskTemplateDataSource {
       whereArgs.add(criteria!.isScheduled! ? 1 : 0);
     }
 
-    print(
-      'DataSource: Constructed WHERE clause: ${whereClauses.join(' AND ')}',
-    ); // Debug print
-    print('DataSource: WHERE args: ${whereArgs.toString()}'); // Debug print
-
     String? orderBy;
     if (sortCriteria != null) {
       String column;
@@ -99,7 +91,8 @@ class TaskTemplateLocalDataSource implements TaskTemplateDataSource {
           break;
         // Add other sortable fields here
       }
-      orderBy = '$column ${sortCriteria.sortDirection == SortDirection.asc ? 'ASC' : 'DESC'}';
+      orderBy =
+          '$column ${sortCriteria.sortDirection == SortDirection.asc ? 'ASC' : 'DESC'}';
     }
 
     final maps = await _databaseRepository.query(

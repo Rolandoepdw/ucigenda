@@ -99,7 +99,7 @@ void main() {
         // Arrange
         when(
           mockRepository.insertTask(any),
-        ).thenAnswer((_) async => Future.value(null));
+        ).thenAnswer((_) async => Future.value());
 
         // Act
         await usecase(tTask);
@@ -122,7 +122,7 @@ void main() {
         // Arrange
         when(
           mockRepository.updateTask(any),
-        ).thenAnswer((_) async => Future.value(null));
+        ).thenAnswer((_) async => Future.value());
 
         // Act
         await usecase(tTask);
@@ -145,7 +145,7 @@ void main() {
         // Arrange
         when(
           mockRepository.deleteTask(any),
-        ).thenAnswer((_) async => Future.value(null));
+        ).thenAnswer((_) async => Future.value());
 
         // Act
         await usecase(tTask.taskId);

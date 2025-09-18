@@ -45,7 +45,7 @@ void main() {
           ).thenAnswer((_) async => false);
           when(
             mockTaskTemplateRepository.deleteTaskTemplate(any),
-          ).thenAnswer((_) async => Future.value(null));
+          ).thenAnswer((_) async => Future.value());
 
           // Act
           await usecase(tId);
@@ -198,7 +198,7 @@ void main() {
         );
         when(
           mockTaskTemplateRepository.insertTaskTemplate(any),
-        ).thenAnswer((_) async => Future.value(null));
+        ).thenAnswer((_) async => Future.value());
 
         // Act
         await usecase(tTaskTemplate);
@@ -231,7 +231,7 @@ void main() {
         );
         when(
           mockTaskTemplateRepository.updateTaskTemplate(any),
-        ).thenAnswer((_) async => Future.value(null));
+        ).thenAnswer((_) async => Future.value());
 
         // Act
         await usecase(tTaskTemplate);

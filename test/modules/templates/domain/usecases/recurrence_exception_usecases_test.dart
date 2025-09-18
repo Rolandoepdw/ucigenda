@@ -33,7 +33,7 @@ void main() {
         const tId = '1';
         when(
           mockRepository.deleteRecurrenceException(any),
-        ).thenAnswer((_) async => Future.value(null));
+        ).thenAnswer((_) async => Future.value());
 
         // Act
         await usecase(tId);
@@ -153,7 +153,7 @@ void main() {
         );
         when(
           mockRepository.insertRecurrenceException(any),
-        ).thenAnswer((_) async => Future.value(null));
+        ).thenAnswer((_) async => Future.value());
 
         // Act
         await usecase(tRecurrenceException);
@@ -182,7 +182,7 @@ void main() {
         );
         when(
           mockRepository.updateRecurrenceException(any),
-        ).thenAnswer((_) async => Future.value(null));
+        ).thenAnswer((_) async => Future.value());
 
         // Act
         await usecase(tRecurrenceException);

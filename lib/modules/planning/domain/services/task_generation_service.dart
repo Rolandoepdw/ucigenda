@@ -107,10 +107,6 @@ class TaskGenerationService {
         endTime: taskTemplate.endTime,
         location: taskTemplate.location,
         color: taskTemplate.color,
-        isCompleted: false,
-        wasAdded: false,
-        wasModified: false,
-        wasDeleted: false,
       );
       finalTasks.add(virtualTask);
     }

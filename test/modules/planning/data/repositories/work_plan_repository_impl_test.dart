@@ -12,7 +12,7 @@ void main() {
   late WorkPlanRepository repository;
   late Database db;
 
-  final testWorkPlan = WorkPlan(
+  const testWorkPlan = WorkPlan(
     workPlanId: 'wp-1',
     monthYear: '2025-09',
     status: WorkPlanStatus.active,

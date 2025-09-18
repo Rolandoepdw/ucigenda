@@ -24,7 +24,10 @@ class TaskTemplateRepositoryImpl implements TaskTemplateRepository {
     TaskTemplateFilterCriteria? criteria,
     TaskTemplateSortCriteria? sortCriteria,
   }) {
-    return _dataSource.getTaskTemplates(criteria: criteria, sortCriteria: sortCriteria);
+    return _dataSource.getTaskTemplates(
+      criteria: criteria,
+      sortCriteria: sortCriteria,
+    );
   }
 
   @override
