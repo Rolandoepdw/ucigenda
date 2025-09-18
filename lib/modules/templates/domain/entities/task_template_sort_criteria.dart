@@ -13,7 +13,7 @@ class TaskTemplateSortCriteria extends Equatable {
   final SortDirection sortDirection;
 
   const TaskTemplateSortCriteria({
-    required this.sortBy,
+    this.sortBy = TaskTemplateSortBy.title,
     this.sortDirection = SortDirection.asc, // Default to ascending
   });
 

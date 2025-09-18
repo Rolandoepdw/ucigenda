@@ -108,9 +108,15 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
   - [x] Crear la pantalla `TaskTemplateListPage` (listar, buscar, filtrar y ordenar).
   - [x] Crear el `Bloc`/`Cubit` para `TaskTemplateListPage` (usando `GetTaskTemplates`).
   - [x] Registrar el `TaskTemplateListCubit` en `service_locator`.
-  - [ ] Crear la pantalla `TaskTemplateFormPage` (crear/editar).
-  - [ ] Crear el `Bloc`/`Cubit` para `TaskTemplateFormPage` (usando `InsertTaskTemplate`, `UpdateTaskTemplate`).
-  - [ ] Registrar el `TaskTemplateFormCubit` en `service_locator`.
+  - [ ] Crear la pantalla `TaskTemplateCreatePage`.
+  - [ ] Crear el `Bloc`/`Cubit` para `TaskTemplateCreatePage` (usando `InsertTaskTemplate`).
+  - [ ] Registrar el `TaskTemplateCreateCubit` en `service_locator`.
+  - [ ] Crear la pantalla `TaskTemplateDetailPage` (ver, archivar, eliminar).
+  - [ ] Crear el `Bloc`/`Cubit` para `TaskTemplateDetailPage` (usando `GetTaskTemplateById`, `ArchiveTaskTemplate`, `DeleteTaskTemplate`).
+  - [ ] Registrar el `TaskTemplateDetailCubit` en `service_locator`.
+  - [ ] Crear la pantalla `TaskTemplateEditPage`.
+  - [ ] Crear el `Bloc`/`Cubit` para `TaskTemplateDetailPage` (usando `UpdateTaskTemplate`).
+  - [ ] Registrar el `TaskTemplateEditCubit` en `service_locator`.
   - [ ] Implementar la integración de los casos de uso avanzados:
     - [ ] Diálogo de "Sincronización Inteligente" (`UpdateTemplateAndFutureTasks`).
     - [ ] Diálogo de "Cambio de RRule" (`UpdateRecurrenceRule`).

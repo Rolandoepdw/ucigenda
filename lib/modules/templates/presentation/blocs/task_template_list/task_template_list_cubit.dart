@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template_filter_criteria.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template_sort_criteria.dart';
@@ -8,10 +7,9 @@ import 'package:ucigenda/modules/templates/presentation/blocs/task_template_list
 /// Cubit to manage the state of the TaskTemplate list.
 class TaskTemplateListCubit extends Cubit<TaskTemplateListState> {
   final GetTaskTemplates _getTaskTemplatesUseCase;
-  TaskTemplateFilterCriteria _currentCriteria =
+  TaskTemplateFilterCriteria _filterCriteria =
       const TaskTemplateFilterCriteria();
-  TaskTemplateSortCriteria _currentSortCriteria =
-      const TaskTemplateSortCriteria(sortBy: TaskTemplateSortBy.title);
+  TaskTemplateSortCriteria _sortCriteria = const TaskTemplateSortCriteria();
 
   TaskTemplateListCubit({required GetTaskTemplates getTaskTemplatesUseCase})
     : _getTaskTemplatesUseCase = getTaskTemplatesUseCase,
@@ -24,12 +22,12 @@ class TaskTemplateListCubit extends Cubit<TaskTemplateListState> {
   }) async {
     emit(TaskTemplateListLoading());
     try {
-      _currentCriteria = criteria ?? _currentCriteria;
-      _currentSortCriteria = sortCriteria ?? _currentSortCriteria;
+      _filterCriteria = criteria ?? _filterCriteria;
+      _sortCriteria = sortCriteria ?? _sortCriteria;
 
       final templates = await _getTaskTemplatesUseCase(
-        criteria: _currentCriteria,
-        sortCriteria: _currentSortCriteria,
+        criteria: _filterCriteria,
+        sortCriteria: _sortCriteria,
       );
       emit(TaskTemplateListLoaded(templates));
     } catch (e) {
@@ -38,63 +36,18 @@ class TaskTemplateListCubit extends Cubit<TaskTemplateListState> {
   }
 
   void setQuery(String? query) {
-    _currentCriteria = _currentCriteria.copyWith(query: query);
-    fetchTemplates();
-  }
-
-  void setIsActiveFilter(bool? isActive) {
-    _currentCriteria = _currentCriteria.copyWith(isActive: isActive);
-    fetchTemplates();
-  }
-
-  void setProjectId(String? projectId) {
-    _currentCriteria = _currentCriteria.copyWith(projectId: projectId);
-    fetchTemplates();
-  }
-
-  void setDateRange(DateTime? startDate, DateTime? endDate) {
-    _currentCriteria = _currentCriteria.copyWith(
-      startDate: startDate,
-      endDate: endDate,
-    );
-    fetchTemplates();
-  }
-
-  void setTimeRange({
-    TimeOfDay? minStartTime,
-    TimeOfDay? maxStartTime,
-    TimeOfDay? minEndTime,
-    TimeOfDay? maxEndTime,
-  }) {
-    _currentCriteria = _currentCriteria.copyWith(
-      minStartTime: minStartTime,
-      maxStartTime: maxStartTime,
-      minEndTime: minEndTime,
-      maxEndTime: maxEndTime,
-    );
-    fetchTemplates();
-  }
-
-  void setLocation(String? location) {
-    _currentCriteria = _currentCriteria.copyWith(location: location);
-    fetchTemplates();
-  }
-
-  void setIsScheduled(bool? isScheduled) {
-    _currentCriteria = _currentCriteria.copyWith(isScheduled: isScheduled);
+    _filterCriteria = _filterCriteria.copyWith(query: query);
     fetchTemplates();
   }
 
   void clearFilters() {
-    _currentCriteria = const TaskTemplateFilterCriteria();
-    _currentSortCriteria = const TaskTemplateSortCriteria(
-      sortBy: TaskTemplateSortBy.title,
-    );
+    _filterCriteria = const TaskTemplateFilterCriteria();
+    _sortCriteria = const TaskTemplateSortCriteria();
     fetchTemplates();
   }
 
   void clearNonQueryFilters() {
-    _currentCriteria = _currentCriteria.copyWith(
+    _filterCriteria = _filterCriteria.copyWith(
       isActive: null,
       projectId: null,
       startDate: null,
@@ -106,14 +59,11 @@ class TaskTemplateListCubit extends Cubit<TaskTemplateListState> {
       location: null,
       isScheduled: null,
     );
-    _currentSortCriteria = const TaskTemplateSortCriteria(
-      sortBy: TaskTemplateSortBy.title,
-    );
+    _sortCriteria = const TaskTemplateSortCriteria();
     fetchTemplates();
   }
 
-  void setSortCriteria(TaskTemplateSortCriteria sortCriteria) {
-    _currentSortCriteria = sortCriteria;
-    fetchTemplates();
-  }
+  TaskTemplateFilterCriteria get filterCriteria => _filterCriteria;
+
+  TaskTemplateSortCriteria get sortCriteria => _sortCriteria;
 }

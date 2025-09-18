@@ -25,7 +25,6 @@ import 'package:ucigenda/modules/templates/domain/usecases/get_task_template_by_
 import 'package:ucigenda/modules/templates/domain/usecases/get_task_templates.dart';
 import 'package:ucigenda/modules/templates/domain/usecases/insert_task_template.dart';
 import 'package:ucigenda/modules/templates/domain/usecases/update_task_template.dart';
-import 'package:ucigenda/modules/templates/presentation/blocs/task_template_form/task_template_form_cubit.dart';
 import 'package:ucigenda/modules/templates/presentation/blocs/task_template_list/task_template_list_cubit.dart';
 
 final getIt = GetIt.instance;
@@ -65,13 +64,6 @@ void setupServiceLocator() {
     // Presentation
     ..registerFactory<TaskTemplateListCubit>(
       () => TaskTemplateListCubit(getTaskTemplatesUseCase: getIt()),
-    )
-    ..registerFactory<TaskTemplateFormCubit>(
-      () => TaskTemplateFormCubit(
-        getTaskTemplateById: getIt(),
-        insertTaskTemplate: getIt(),
-        updateTaskTemplate: getIt(),
-      ),
     )
     //--------------------------------------------------------- MODULE: PLANNING
     // Data

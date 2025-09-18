@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ucigenda/core/ui/style/app_dimensions.dart';
 import 'package:ucigenda/core/ui/widgets/ucigenda_drawer.dart';
+import 'package:ucigenda/modules/templates/domain/entities/task_template_filter_criteria.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template_sort_criteria.dart';
 import 'package:ucigenda/modules/templates/presentation/blocs/task_template_list/task_template_list_cubit.dart';
 import 'package:ucigenda/modules/templates/presentation/blocs/task_template_list/task_template_list_state.dart';
-import 'package:ucigenda/modules/templates/presentation/pages/task_template_form_page.dart';
+import 'package:ucigenda/modules/templates/presentation/widgets/task_template_filter_dialog.dart';
+import 'package:ucigenda/modules/templates/presentation/widgets/task_template_sort_dialog.dart';
 
 // Enum to represent filter options for the PopupMenuButton
 enum FilterOption { all, active, archived }
@@ -71,75 +73,39 @@ class _TaskTemplateListPageState extends State<TaskTemplateListPage> {
             },
           ),
           const SizedBox(width: AppDimensions.paddingXS),
-          PopupMenuButton<FilterOption>(
-            onSelected: (FilterOption selectedOption) {
-              if (selectedOption == FilterOption.all) {
-                context.read<TaskTemplateListCubit>().clearNonQueryFilters();
-              } else {
-                bool? isActiveValue;
-                if (selectedOption == FilterOption.active) {
-                  isActiveValue = true;
-                } else if (selectedOption == FilterOption.archived) {
-                  isActiveValue = false;
-                }
-                context.read<TaskTemplateListCubit>().setIsActiveFilter(
-                  isActiveValue,
-                );
+          IconButton(
+            icon: const Icon(Icons.filter_alt_outlined),
+            onPressed: () async {
+              final cubit = context.read<TaskTemplateListCubit>();
+              final currentCriteria =
+                  cubit.filterCriteria; // Access current criteria
+              final newCriteria = await showDialog<TaskTemplateFilterCriteria>(
+                context: context,
+                builder: (context) =>
+                    TaskTemplateFilterDialog(currentCriteria: currentCriteria),
+              );
+              if (newCriteria != null) {
+                cubit.fetchTemplates(criteria: newCriteria);
               }
             },
-            itemBuilder: (BuildContext context) =>
-                <PopupMenuEntry<FilterOption>>[
-                  const PopupMenuItem<FilterOption>(
-                    value: FilterOption.all,
-                    child: Text('Todas'),
-                  ),
-                  const PopupMenuItem<FilterOption>(
-                    value: FilterOption.active,
-                    child: Text('Activas'),
-                  ),
-                  const PopupMenuItem<FilterOption>(
-                    value: FilterOption.archived,
-                    child: Text('Archivadas'),
-                  ),
-                ],
-            icon: const Icon(Icons.filter_list_outlined),
           ),
-          PopupMenuButton<TaskTemplateSortCriteria>(
-            onSelected: (TaskTemplateSortCriteria sortCriteria) {
-              context.read<TaskTemplateListCubit>().setSortCriteria(
-                sortCriteria,
-              );
-            },
-            itemBuilder: (BuildContext context) =>
-                <PopupMenuEntry<TaskTemplateSortCriteria>>[
-                  const PopupMenuItem<TaskTemplateSortCriteria>(
-                    value: TaskTemplateSortCriteria(
-                      sortBy: TaskTemplateSortBy.title,
-                    ),
-                    child: Text('Título (A-Z)'),
-                  ),
-                  const PopupMenuItem<TaskTemplateSortCriteria>(
-                    value: TaskTemplateSortCriteria(
-                      sortBy: TaskTemplateSortBy.title,
-                      sortDirection: SortDirection.desc,
-                    ),
-                    child: Text('Título (Z-A)'),
-                  ),
-                  const PopupMenuItem<TaskTemplateSortCriteria>(
-                    value: TaskTemplateSortCriteria(
-                      sortBy: TaskTemplateSortBy.date,
-                    ),
-                    child: Text('Fecha (Antiguo-Nuevo)'),
-                  ),
-                  const PopupMenuItem<TaskTemplateSortCriteria>(
-                    value: TaskTemplateSortCriteria(
-                      sortBy: TaskTemplateSortBy.date,
-                      sortDirection: SortDirection.desc,
-                    ),
-                    child: Text('Fecha (Nuevo-Antiguo)'),
-                  ),
-                ],
+          IconButton(
             icon: const Icon(Icons.sort_outlined),
+            onPressed: () async {
+              final cubit = context.read<TaskTemplateListCubit>();
+              final currentSortCriteria =
+                  cubit.sortCriteria; // Access current sort criteria
+              final newSortCriteria =
+                  await showDialog<TaskTemplateSortCriteria>(
+                    context: context,
+                    builder: (context) => TaskTemplateSortDialog(
+                      currentSortCriteria: currentSortCriteria,
+                    ),
+                  );
+              if (newSortCriteria != null) {
+                cubit.fetchTemplates(sortCriteria: newSortCriteria);
+              }
+            },
           ),
           IconButton(
             icon: const Icon(Icons.clear_outlined),
@@ -173,20 +139,7 @@ class _TaskTemplateListPageState extends State<TaskTemplateListPage> {
                     title: Text(template.title),
                     subtitle: Text(template.description ?? 'Sin descripción'),
                     trailing: const Icon(Icons.arrow_forward_ios_outlined),
-                    onTap: () async {
-                      final cubit = context.read<TaskTemplateListCubit>();
-                      await Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => TaskTemplateFormPage(
-                            templateId: template.taskTemplateId,
-                          ),
-                        ),
-                      );
-                      // Refresh the list after returning from the form page
-                      if (mounted) {
-                        cubit.fetchTemplates();
-                      }
-                    },
+                    onTap: () async {},
                   ),
                 );
               },
@@ -196,14 +149,7 @@ class _TaskTemplateListPageState extends State<TaskTemplateListPage> {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          final cubit = context.read<TaskTemplateListCubit>();
-          await Navigator.of(context).pushNamed(TaskTemplateFormPage.routeName);
-          // Refresh the list after returning from the form page
-          if (mounted) {
-            cubit.fetchTemplates();
-          }
-        },
+        onPressed: () async {},
         child: const Icon(Icons.add_outlined),
       ),
     );
