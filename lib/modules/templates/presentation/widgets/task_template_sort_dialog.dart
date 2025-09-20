@@ -39,7 +39,9 @@ class _TaskTemplateSortDialogState extends State<TaskTemplateSortDialog> {
                   groupValue: _editedSortCriteria.sortBy,
                   onChanged: (value) {
                     setState(() {
-                      _editedSortCriteria = _editedSortCriteria.copyWith(sortBy: value);
+                      _editedSortCriteria = _editedSortCriteria.copyWith(
+                        sortBy: value,
+                      );
                     });
                   },
                 ),
@@ -49,7 +51,21 @@ class _TaskTemplateSortDialogState extends State<TaskTemplateSortDialog> {
                   groupValue: _editedSortCriteria.sortBy,
                   onChanged: (value) {
                     setState(() {
-                      _editedSortCriteria = _editedSortCriteria.copyWith(sortBy: value);
+                      _editedSortCriteria = _editedSortCriteria.copyWith(
+                        sortBy: value,
+                      );
+                    });
+                  },
+                ),
+                RadioListTile<TaskTemplateSortBy>(
+                  title: const Text('Prioridad'),
+                  value: TaskTemplateSortBy.priority,
+                  groupValue: _editedSortCriteria.sortBy,
+                  onChanged: (value) {
+                    setState(() {
+                      _editedSortCriteria = _editedSortCriteria.copyWith(
+                        sortBy: value,
+                      );
                     });
                   },
                 ),
@@ -67,7 +83,9 @@ class _TaskTemplateSortDialogState extends State<TaskTemplateSortDialog> {
                   groupValue: _editedSortCriteria.sortDirection,
                   onChanged: (value) {
                     setState(() {
-                      _editedSortCriteria = _editedSortCriteria.copyWith(sortDirection: value);
+                      _editedSortCriteria = _editedSortCriteria.copyWith(
+                        sortDirection: value,
+                      );
                     });
                   },
                 ),
@@ -77,7 +95,9 @@ class _TaskTemplateSortDialogState extends State<TaskTemplateSortDialog> {
                   groupValue: _editedSortCriteria.sortDirection,
                   onChanged: (value) {
                     setState(() {
-                      _editedSortCriteria = _editedSortCriteria.copyWith(sortDirection: value);
+                      _editedSortCriteria = _editedSortCriteria.copyWith(
+                        sortDirection: value,
+                      );
                     });
                   },
                 ),
@@ -91,7 +111,8 @@ class _TaskTemplateSortDialogState extends State<TaskTemplateSortDialog> {
           onPressed: () {
             // Reset sort criteria to initial state
             setState(() {
-              _editedSortCriteria = widget.currentSortCriteria; // Revert to original criteria
+              _editedSortCriteria =
+                  widget.currentSortCriteria; // Revert to original criteria
             });
           },
           child: const Text('Restablecer'),

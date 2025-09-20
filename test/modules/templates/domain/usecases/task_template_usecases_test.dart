@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:ucigenda/modules/planning/domain/repositories/task_repository.dart';
+import 'package:ucigenda/modules/templates/domain/entities/task_priority.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart';
 import 'package:ucigenda/modules/templates/domain/usecases/delete_task_template.dart';
@@ -97,6 +98,7 @@ void main() {
           date: DateTime.now(),
           isActive: true,
           isScheduled: true,
+          priority: TaskPriority.doFirst,
           color: Colors.red,
           description: 'Task description',
         );
@@ -148,6 +150,7 @@ void main() {
             date: DateTime.now(),
             isActive: true,
             isScheduled: true,
+            priority: TaskPriority.doFirst,
             color: Colors.red,
             description: 'Task description',
           ),
@@ -158,6 +161,7 @@ void main() {
             date: DateTime.now(),
             isActive: true,
             isScheduled: true,
+            priority: TaskPriority.doFirst,
             color: Colors.blue,
             description: 'Task description 2',
           ),
@@ -193,6 +197,7 @@ void main() {
           date: DateTime.now(),
           isActive: true,
           isScheduled: true,
+          priority: TaskPriority.eliminate,
           color: Colors.red,
           description: 'Task description',
         );
@@ -226,6 +231,7 @@ void main() {
           date: DateTime.now(),
           isActive: true,
           isScheduled: true,
+          priority: TaskPriority.delegate,
           color: Colors.red,
           description: 'Task description',
         );

@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart'; // Import for TimeOfDay
+import 'package:ucigenda/modules/templates/domain/entities/task_priority.dart';
 
 class _Sentinel {
   const _Sentinel();
@@ -11,6 +12,7 @@ class TaskTemplateFilterCriteria extends Equatable {
   final String? query;
   final bool? isActive;
   final String? projectId;
+  final List<TaskPriority>? priorities;
   final DateTime? startDate;
   final DateTime? endDate;
   final TimeOfDay? minStartTime;
@@ -24,6 +26,7 @@ class TaskTemplateFilterCriteria extends Equatable {
     this.query,
     this.isActive,
     this.projectId,
+    this.priorities,
     this.startDate,
     this.endDate,
     this.minStartTime,
@@ -38,6 +41,7 @@ class TaskTemplateFilterCriteria extends Equatable {
     Object? query = _sentinel,
     Object? isActive = _sentinel,
     Object? projectId = _sentinel,
+    Object? priorities = _sentinel,
     Object? startDate = _sentinel,
     Object? endDate = _sentinel,
     Object? minStartTime = _sentinel,
@@ -51,6 +55,9 @@ class TaskTemplateFilterCriteria extends Equatable {
       query: query == _sentinel ? this.query : query as String?,
       isActive: isActive == _sentinel ? this.isActive : isActive as bool?,
       projectId: projectId == _sentinel ? this.projectId : projectId as String?,
+      priorities: priorities == _sentinel
+          ? this.priorities
+          : priorities as List<TaskPriority>?,
       startDate: startDate == _sentinel
           ? this.startDate
           : startDate as DateTime?,
@@ -79,6 +86,7 @@ class TaskTemplateFilterCriteria extends Equatable {
     query,
     isActive,
     projectId,
+    priorities,
     startDate,
     endDate,
     minStartTime,

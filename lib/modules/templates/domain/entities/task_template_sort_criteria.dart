@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 enum TaskTemplateSortBy {
   title,
   date,
+  priority,
   // Add other sortable fields here as needed
 }
 

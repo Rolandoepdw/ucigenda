@@ -35,6 +35,14 @@ class TaskTemplateLocalDataSource implements TaskTemplateDataSource {
       whereArgs.add(criteria.projectId);
     }
 
+    if (criteria?.priorities != null && criteria!.priorities!.isNotEmpty) {
+      final placeholders = ('?' * criteria.priorities!.length)
+          .split('')
+          .join(',');
+      whereClauses.add('priority IN ($placeholders)');
+      whereArgs.addAll(criteria.priorities!.map((p) => p.value));
+    }
+
     if (criteria?.startDate != null) {
       whereClauses.add('date >= ?');
       whereArgs.add(criteria!.startDate!.toIso8601String());
@@ -88,6 +96,9 @@ class TaskTemplateLocalDataSource implements TaskTemplateDataSource {
           break;
         case TaskTemplateSortBy.date:
           column = 'date';
+          break;
+        case TaskTemplateSortBy.priority:
+          column = 'priority';
           break;
         // Add other sortable fields here
       }

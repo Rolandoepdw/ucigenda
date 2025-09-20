@@ -8,11 +8,9 @@ import 'package:ucigenda/modules/templates/domain/entities/task_template_filter_
 import 'package:ucigenda/modules/templates/domain/entities/task_template_sort_criteria.dart';
 import 'package:ucigenda/modules/templates/presentation/blocs/task_template_list/task_template_list_cubit.dart';
 import 'package:ucigenda/modules/templates/presentation/blocs/task_template_list/task_template_list_state.dart';
+import 'package:ucigenda/modules/templates/presentation/pages/task_template_create_page.dart';
 import 'package:ucigenda/modules/templates/presentation/widgets/task_template_filter_dialog.dart';
 import 'package:ucigenda/modules/templates/presentation/widgets/task_template_sort_dialog.dart';
-
-// Enum to represent filter options for the PopupMenuButton
-enum FilterOption { all, active, archived }
 
 class TaskTemplateListPage extends StatefulWidget {
   static const routeName = '/task-templates';
@@ -137,7 +135,7 @@ class _TaskTemplateListPageState extends State<TaskTemplateListPage> {
                 return Card(
                   child: ListTile(
                     title: Text(template.title),
-                    subtitle: Text(template.description ?? 'Sin descripción'),
+                    subtitle: Text(template.rrule.toString()),
                     trailing: const Icon(Icons.arrow_forward_ios_outlined),
                     onTap: () async {},
                   ),
@@ -149,7 +147,9 @@ class _TaskTemplateListPageState extends State<TaskTemplateListPage> {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () async {},
+        onPressed: () {
+          Navigator.of(context).pushNamed(TaskTemplateCreatePage.routeName);
+        },
         child: const Icon(Icons.add_outlined),
       ),
     );

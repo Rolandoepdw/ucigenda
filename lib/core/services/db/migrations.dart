@@ -56,6 +56,7 @@ class MigrationsV1 {
       title TEXT NOT NULL,
       description TEXT,
       rrule TEXT,
+      priority INTEGER NOT NULL,
       date TEXT NOT NULL,
       startTime INTEGER,
       endTime INTEGER,

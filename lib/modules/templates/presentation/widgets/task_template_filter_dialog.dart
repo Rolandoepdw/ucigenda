@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ucigenda/core/ui/style/app_dimensions.dart';
 import 'package:ucigenda/core/utils/date_time_utils.dart';
+import 'package:ucigenda/modules/templates/domain/entities/task_priority.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template_filter_criteria.dart';
 
 class TaskTemplateFilterDialog extends StatefulWidget {
@@ -35,6 +36,9 @@ class _TaskTemplateFilterDialogState extends State<TaskTemplateFilterDialog> {
   TimeOfDay? _minEndTime;
   TimeOfDay? _maxEndTime;
 
+  // State for priority filter
+  late List<TaskPriority> _selectedPriorities;
+
   @override
   void initState() {
     super.initState();
@@ -50,6 +54,7 @@ class _TaskTemplateFilterDialogState extends State<TaskTemplateFilterDialog> {
     _maxStartTime = _editedCriteria.maxStartTime;
     _minEndTime = _editedCriteria.minEndTime;
     _maxEndTime = _editedCriteria.maxEndTime;
+    _selectedPriorities = _editedCriteria.priorities ?? [];
   }
 
   @override
@@ -170,6 +175,35 @@ class _TaskTemplateFilterDialogState extends State<TaskTemplateFilterDialog> {
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: AppDimensions.paddingM),
+
+            // Sección de Prioridad
+            const Text('Prioridad'),
+            const SizedBox(height: AppDimensions.paddingS),
+            Wrap(
+              spacing: AppDimensions.paddingS,
+              runSpacing: AppDimensions.paddingXS,
+              children: TaskPriority.values.map((priority) {
+                final isSelected = _selectedPriorities.contains(priority);
+                return FilterChip(
+                  label: Text(priority.name),
+                  // You might want a more descriptive name
+                  selected: isSelected,
+                  onSelected: (selected) {
+                    setState(() {
+                      if (selected) {
+                        _selectedPriorities.add(priority);
+                      } else {
+                        _selectedPriorities.remove(priority);
+                      }
+                      _editedCriteria = _editedCriteria.copyWith(
+                        priorities: _selectedPriorities,
+                      );
+                    });
+                  },
+                );
+              }).toList(),
             ),
             const SizedBox(height: AppDimensions.paddingM),
 
@@ -535,6 +569,7 @@ class _TaskTemplateFilterDialogState extends State<TaskTemplateFilterDialog> {
               _maxStartTime = _editedCriteria.maxStartTime;
               _minEndTime = _editedCriteria.minEndTime;
               _maxEndTime = _editedCriteria.maxEndTime;
+              _selectedPriorities = _editedCriteria.priorities ?? [];
             });
           },
           child: const Text('Restablecer'),

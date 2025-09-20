@@ -1,4 +1,3 @@
-import 'package:rrule/rrule.dart';
 import 'package:ucigenda/core/utils/date_time_utils.dart';
 import 'package:ucigenda/core/utils/uuid_generator.dart';
 import 'package:ucigenda/modules/planning/domain/entities/task.dart';
@@ -38,8 +37,7 @@ class CreateWorkPlan {
     for (final template in selectedTemplates) {
       if (template.rrule == null) continue;
 
-      final rrule = RecurrenceRule.fromString(template.rrule!);
-      final occurrences = rrule.getInstances(
+      final occurrences = template.rrule!.getInstances(
         start: startDate,
         after: startDate.subtract(const Duration(days: 1)),
         // Ensure start is inclusive

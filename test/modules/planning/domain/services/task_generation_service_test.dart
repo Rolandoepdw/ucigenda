@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
+import 'package:rrule/rrule.dart';
 import 'package:ucigenda/core/utils/uuid_generator.dart';
 import 'package:ucigenda/modules/planning/domain/entities/task.dart';
 import 'package:ucigenda/modules/planning/domain/repositories/task_repository.dart';
 import 'package:ucigenda/modules/planning/domain/services/task_generation_service.dart';
 import 'package:ucigenda/modules/templates/domain/entities/recurrence_exception.dart';
+import 'package:ucigenda/modules/templates/domain/entities/task_priority.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/recurrence_exception_repository.dart';
 
@@ -36,10 +38,11 @@ void main() {
       noteGroupId: 'noteGroup1',
       title: 'Daily Task',
       date: DateTime(2025),
-      rrule: 'RRULE:FREQ=DAILY;COUNT=5',
+      rrule: RecurrenceRule(frequency: Frequency.daily, count: 5),
       isScheduled: true,
       isActive: true,
       color: Color(Colors.green.toARGB32()),
+      priority: TaskPriority.doFirst,
     );
 
     final tConcreteTask = Task(
@@ -177,6 +180,7 @@ void main() {
           date: DateTime(2025),
           isScheduled: true,
           isActive: true,
+          priority: TaskPriority.schedule,
           color: Color(Colors.purple.toARGB32()),
         );
         when(mockTaskRepository.getTasks()).thenAnswer((_) async => []);

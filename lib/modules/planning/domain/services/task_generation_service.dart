@@ -1,4 +1,3 @@
-import 'package:rrule/rrule.dart';
 import 'package:ucigenda/core/utils/uuid_generator.dart';
 import 'package:ucigenda/modules/planning/domain/entities/task.dart';
 import 'package:ucigenda/modules/planning/domain/repositories/task_repository.dart';
@@ -60,9 +59,8 @@ class TaskGenerationService {
     // Step 3: Generar Instancias Virtuales (Candidatos)
     final List<DateTime> baseDates = [];
     if (taskTemplate.rrule != null) {
-      final rrule = RecurrenceRule.fromString(taskTemplate.rrule!);
       baseDates.addAll(
-        rrule
+        taskTemplate.rrule!
             .getInstances(start: taskTemplate.date.toUtc())
             .where(
               (date) =>

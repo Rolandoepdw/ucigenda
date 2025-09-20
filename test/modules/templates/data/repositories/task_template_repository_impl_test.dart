@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:ucigenda/core/di/service_locator.dart';
 import 'package:ucigenda/core/services/db/database_repository.dart';
+import 'package:ucigenda/modules/templates/domain/entities/task_priority.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart';
 
@@ -26,6 +27,7 @@ void main() {
     noteGroupId: 'note_group_id',
     title: 'Test Task Template',
     date: DateTime.now(),
+    priority: TaskPriority.delegate,
     isScheduled: true,
     isActive: true,
     color: Color(Colors.red.toARGB32()),

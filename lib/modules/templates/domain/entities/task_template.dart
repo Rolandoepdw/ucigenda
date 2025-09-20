@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import 'package:rrule/rrule.dart';
 import 'package:ucigenda/core/utils/date_time_utils.dart';
+import 'package:ucigenda/modules/templates/domain/entities/task_priority.dart';
 
 class TaskTemplate extends Equatable {
   final String taskTemplateId;
@@ -8,7 +10,8 @@ class TaskTemplate extends Equatable {
   final String noteGroupId;
   final String title;
   final String? description;
-  final String? rrule;
+  final RecurrenceRule? rrule;
+  final TaskPriority priority;
   final DateTime date;
   final TimeOfDay? startTime;
   final TimeOfDay? endTime;
@@ -21,6 +24,7 @@ class TaskTemplate extends Equatable {
     required this.taskTemplateId,
     required this.noteGroupId,
     required this.title,
+    required this.priority,
     required this.date,
     required this.isScheduled,
     required this.isActive,
@@ -41,6 +45,7 @@ class TaskTemplate extends Equatable {
     title,
     description,
     rrule,
+    priority,
     date,
     startTime,
     endTime,
@@ -56,7 +61,8 @@ class TaskTemplate extends Equatable {
     String? noteGroupId,
     String? title,
     String? description,
-    String? rrule,
+    RecurrenceRule? rrule,
+    TaskPriority? priority,
     DateTime? date,
     TimeOfDay? startTime,
     TimeOfDay? endTime,
@@ -72,6 +78,7 @@ class TaskTemplate extends Equatable {
       title: title ?? this.title,
       description: description ?? this.description,
       rrule: rrule ?? this.rrule,
+      priority: priority ?? this.priority,
       date: date ?? this.date,
       startTime: startTime ?? this.startTime,
       endTime: endTime ?? this.endTime,
@@ -89,7 +96,8 @@ class TaskTemplate extends Equatable {
       'noteGroupId': noteGroupId,
       'title': title,
       'description': description,
-      'rrule': rrule,
+      'rrule': rrule?.toString(),
+      'priority': priority.value,
       'date': date.toIso8601String(),
       'startTime': DateTimeUtils.toMinutesSinceMidnight(startTime),
       'endTime': DateTimeUtils.toMinutesSinceMidnight(endTime),
@@ -107,7 +115,10 @@ class TaskTemplate extends Equatable {
       noteGroupId: map['noteGroupId'] as String,
       title: map['title'] as String,
       description: map['description'] as String?,
-      rrule: map['rrule'] as String?,
+      rrule: map['rrule'] != null
+          ? RecurrenceRule.fromString(map['rrule'])
+          : null,
+      priority: TaskPriority.fromValue(map['priority'] as int),
       date: DateTime.parse(map['date'] as String),
       startTime: DateTimeUtils.fromMinutesSinceMidnight(
         map['startTime'] as int?,
@@ -118,6 +129,34 @@ class TaskTemplate extends Equatable {
       isScheduled: (map['isScheduled'] as int) == 1,
       isActive: (map['isActive'] as int) == 1,
     );
+  }
+
+  /// Returns a TaskPriority value based on the Eisenhower matrix.
+  static TaskPriority getEisenhowerPriority({
+    required bool isImportant,
+    required bool isUrgent,
+  }) {
+    if (isImportant && isUrgent) {
+      return TaskPriority.doFirst;
+    } else if (isImportant && !isUrgent) {
+      return TaskPriority.schedule;
+    } else if (!isImportant && isUrgent) {
+      return TaskPriority.delegate;
+    } else {
+      return TaskPriority.eliminate;
+    }
+  }
+
+  /// Returns whether the task is considered important based on its priority.
+  bool get isImportant {
+    return priority == TaskPriority.doFirst ||
+        priority == TaskPriority.schedule;
+  }
+
+  /// Returns whether the task is considered urgent based on its priority.
+  bool get isUrgent {
+    return priority == TaskPriority.doFirst ||
+        priority == TaskPriority.delegate;
   }
 
   @override

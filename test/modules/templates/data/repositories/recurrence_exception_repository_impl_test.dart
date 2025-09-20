@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:ucigenda/core/di/service_locator.dart';
 import 'package:ucigenda/modules/templates/domain/entities/recurrence_exception.dart';
+import 'package:ucigenda/modules/templates/domain/entities/task_priority.dart';
 import 'package:ucigenda/modules/templates/domain/entities/task_template.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/recurrence_exception_repository.dart';
 import 'package:ucigenda/modules/templates/domain/repositories/task_template_repository.dart';
@@ -29,6 +30,7 @@ void main() {
       title: 'Dummy Task Template',
       date: DateTime.now(),
       isScheduled: true,
+      priority: TaskPriority.delegate,
       isActive: true,
       color: Colors.red,
     );

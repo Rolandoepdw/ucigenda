@@ -7,6 +7,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:ucigenda/core/di/service_locator.dart';
 import 'package:ucigenda/core/services/db/database_repository.dart';
+import 'package:ucigenda/core/services/rrule_l10n_es_service.dart';
 import 'package:ucigenda/ucigenda_app.dart';
 
 void main() async {
@@ -36,6 +37,10 @@ Future<void> _initializeApp() async {
 
     // 3. Inicializar base de datos
     await getIt<DatabaseRepository>().init();
+
+    // 4. Configurar localizaciones
+    await RruleL10nEsService.init();
+
   } catch (e) {
     debugPrint('Error durante la inicialización: $e');
     rethrow;

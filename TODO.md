@@ -108,6 +108,7 @@ Este documento es la checklist de desarrollo para las fases iniciales del núcle
   - [x] Crear la pantalla `TaskTemplateListPage` (listar, buscar, filtrar y ordenar).
   - [x] Crear el `Bloc`/`Cubit` para `TaskTemplateListPage` (usando `GetTaskTemplates`).
   - [x] Registrar el `TaskTemplateListCubit` en `service_locator`.
+  - [x] Integrtar el paquete `rrule` y adicionar priority a `TaskTemplate`.
   - [ ] Crear la pantalla `TaskTemplateCreatePage`.
   - [ ] Crear el `Bloc`/`Cubit` para `TaskTemplateCreatePage` (usando `InsertTaskTemplate`).
   - [ ] Registrar el `TaskTemplateCreateCubit` en `service_locator`.
